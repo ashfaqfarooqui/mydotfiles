@@ -1,7 +1,7 @@
 -- Keybindings
 local mainMod  = "SUPER"
 local terminal = "ghostty"
-local file_mgr = "nautilus"
+local file_mgr = "flux-fm"
 local menu     = "rofi -show drun"
 local browser  = "zen-browser"
 
@@ -17,6 +17,8 @@ hl.bind(mainMod .. " + return", hl.dsp.exec_cmd(terminal),        D("Terminal"))
 hl.bind(mainMod .. " + Q",      hl.dsp.window.close(),            D("Close window"))
 hl.bind(mainMod .. " + F",      hl.dsp.window.fullscreen({ mode = 1 }), D("Fullscreen"))
 hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd(file_mgr),        D("File manager"))
+hl.bind(mainMod .. " + ALT + E", hl.dsp.exec_cmd(terminal .. " -e yazi"), D("Yazi"))
+hl.bind(mainMod .. " + ALT + G", hl.dsp.exec_cmd(terminal .. " --class=dev.lazygit.float -e lazygit"), D("Lazygit (floating)"))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }), D("Toggle float"))
 hl.bind(mainMod .. " + b",      hl.dsp.exec_cmd(browser),         D("Browser"))
 hl.bind(mainMod .. " + o",      hl.dsp.layout("togglesplit"),     D("Toggle split"))

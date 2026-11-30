@@ -129,11 +129,8 @@ yay -S --no-confirm ttf-aptos
 # tmux
 #git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
-# in /etc/NetworkManager/conf.d/wifi_backend.conf add the line
-#[device]
-# wifi.backend=iwd
-# start network manager and iwd make sure wpa_supplicant is off
-# systemctl start/enable NetworkManager and iwd
+# Network: NetworkManager + iwd only (masks wpa_supplicant and systemd-networkd)
+# bash scripts/install/network.sh
 #
 #
 
@@ -183,3 +180,10 @@ yay -S age --needed        # encrypts the transcript/plan archive
 yay -S zstd --needed       # compresses before encryption
 yay -S git-crypt --needed  # encrypts the claude/ stow package in this repo
 yay -S shellcheck --needed # lints the archive script
+
+# Git pre-push secret scan (git/.config/git/hooks/pre-push-secrets)
+yay -S gitleaks --needed   # scans pushed commits for secrets
+
+# File managers: Flux (GUI) and yazi (TUI) with its preview helpers
+yay -S flux-filemanager-git --needed
+yay -S yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide resvg imagemagick chafa wl-clipboard --needed

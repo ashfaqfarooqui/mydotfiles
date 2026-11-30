@@ -86,6 +86,14 @@ hl.window_rule({
     pin   = true,
 })
 
+-- Floating lazygit launched by SUPER+ALT+G (ghostty --class=dev.lazygit.float)
+hl.window_rule({
+    match  = { class = "^(dev.lazygit.float)$" },
+    float  = true,
+    center = true,
+    size   = { "monitor_w * 0.8", "monitor_h * 0.8" },
+})
+
 -- Warp terminal -> tile
 hl.window_rule({ match = { class = "dev.warp.Warp" }, tile = true })
 

@@ -22,14 +22,14 @@ bash scripts/install/setup.sh
 ### Stow configs
 
 ```sh
-stow zsh git nvim hypr waybar swaync rofi wlogout tmux starship bat btop ghostty kitty lazygit gpg opencode aerc mbsync herdr-app voxtype \
+stow zsh git nvim hypr waybar swaync rofi wlogout tmux starship bat btop ghostty kitty lazygit gpg opencode aerc mbsync herdr-app voxtype yazi \
      atuin chromium doom electron fastfetch gtk qt6ct sshs vscode zed
 ```
 
 Stow the packages for apps that also write into their config folder with `--no-folding`:
 
 ```sh
-stow --no-folding dms xdg nix direnv himalaya
+stow --no-folding dms xdg nix direnv himalaya flux
 ```
 
 The `networkmanager`, `pacman` and `systemd` packages hold files for `/etc`. Stow them as root with the target `/`:
@@ -67,8 +67,9 @@ stow --no-folding claude-archive
 | `doom/` | [Doom Emacs](https://github.com/doomemacs/doomemacs) config |
 | `electron/` | Electron app flags (Wayland) |
 | `fastfetch/` | [fastfetch](https://github.com/fastfetch-cli/fastfetch) system info |
+| `flux/` | [Flux](https://github.com/killown/flux) GUI file manager: `config.toml` and the right-click menu `menu.rs` (`SUPER+E`) |
 | `ghostty/` | [Ghostty](https://ghostty.org/) terminal emulator |
-| `git/` | Git config and aliases, global ignore file (`~/.config/git/ignore`) |
+| `git/` | Git config and aliases, global ignore file (`~/.config/git/ignore`), global pre-push secret scan (`~/.config/git/hooks/pre-push-secrets`, needs `gitleaks`; turned on by `[hook "secret-scan"]` in `.gitconfig`) |
 | `herdr-app/` | [Herdr](https://herdr.dev) app: keys, settings and the Catppuccin Mocha theme (the rest of `~/.config/herdr-app` is written by the app) |
 | `gpg/` | GPG agent config |
 | `gtk/` | GTK theme config |
@@ -77,7 +78,7 @@ stow --no-folding claude-archive
 | `kitty/` | [Kitty](https://sw.kovidgoyal.net/kitty/) terminal config |
 | `lazygit/` | [lazygit](https://github.com/jesseduffield/lazygit) TUI |
 | `mbsync/` | [mbsync/isync](https://isync.sourceforge.io/) email sync |
-| `networkmanager/` | `/etc` drop-in: Wi-Fi power saving off |
+| `networkmanager/` | `/etc` drop-ins: `iwd` Wi-Fi backend, Wi-Fi power saving off. Install with `scripts/install/network.sh` |
 | `nix/` | `nix.conf`: flakes and `nix-command` |
 | `nvim/` | [Neovim](https://neovim.io/) config |
 | `opencode/` | [opencode](https://opencode.ai/) AI coding assistant |
@@ -96,6 +97,7 @@ stow --no-folding claude-archive
 | `waybar/` | [Waybar](https://github.com/Alexays/Waybar) status bar (fallback when DMS is off) |
 | `wlogout/` | [wlogout](https://github.com/ArtsyMacaw/wlogout) logout menu |
 | `xdg/` | `mimeapps.list`: default applications |
+| `yazi/` | [yazi](https://yazi-rs.github.io/) terminal file manager (`SUPER+ALT+E`; `y` in zsh changes directory on quit) |
 | `zed/` | [Zed](https://zed.dev/) editor settings and keymap |
 | `zsh/` | Zsh config: plain zsh, Starship prompt, self-managed plugins (`conf/plugins.zsh`) |
 
@@ -141,14 +143,21 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
 ## Network (Hyprland / WiFi)
 
-To use `iwd` as the WiFi backend, create `/etc/NetworkManager/conf.d/wifi_backend.conf`:
+NetworkManager drives `iwd` (DMS uses `iwd`). Only one program may manage the Wi-Fi card. If `wpa_supplicant` or `systemd-networkd` also runs, Wi-Fi drops about once a minute.
 
-```ini
-[device]
-wifi.backend=iwd
+Run once after install, and again if Wi-Fi starts to drop:
+
+```sh
+bash scripts/install/network.sh
 ```
 
-Then: `systemctl enable --now NetworkManager iwd` and disable `wpa_supplicant`.
+The script:
+
+1. Stows `networkmanager` to `/`: `wifi_backend.conf` (`wifi.backend=iwd`) and `wifi-powersave-off.conf`.
+2. Masks `wpa_supplicant` and `systemd-networkd`.
+3. Enables `iwd` and `NetworkManager`.
+
+Check: `systemctl is-active iwd NetworkManager wpa_supplicant systemd-networkd` shows `active active inactive inactive`, and `iw dev wlan0 get power_save` shows `off`.
 
 ## Mail (aerc + mbsync + davmail)
 

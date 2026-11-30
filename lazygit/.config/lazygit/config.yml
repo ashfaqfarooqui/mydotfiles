@@ -25,3 +25,12 @@ gui:
 
 authorColors:
   '*': '#b4befe'
+
+# Diff rendering via delta (stdinFilter is the default type).
+# Side-by-side only when the diff view is wide enough.
+# Ref: docs/Custom_DiffRenderers.md (git.diffRenderers, lazygit >= 0.66)
+git:
+  diffRenderers:
+    - command: delta --{{colorScheme}} --paging=never {{if gt .width 160}}--side-by-side{{end}}
+    - type: rawGit
+      name: default
