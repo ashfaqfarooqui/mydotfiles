@@ -19,6 +19,9 @@ alias nvim-kickstart='NVIM_APPNAME="nvim-kickstart" nvim'
 alias nvim-personal='NVIM_APPNAME="nvim-personal" nvim'
 alias zshconfig="$EDITOR $ZDOTDIR/.zshrc"
 
+# --- Git ---
+alias lg='lazygit'
+
 # --- SSH ---
 alias s='kitten ssh'
 
@@ -57,12 +60,29 @@ alias proc='procs'
 alias x='extract'
 
 # --- Trash-CLI (safer rm) ---
-alias rm='trash-put'
+# rm trashes files, except under RAM-backed dirs (/tmp, /dev/shm,
+# $XDG_RUNTIME_DIR): trash there lands in <mount>/.Trash-$UID, still in RAM.
+unalias rm 2>/dev/null
+rm() {
+  local -a opts tmp keep
+  local a p ram_re="^(/tmp|/dev/shm${XDG_RUNTIME_DIR:+|$XDG_RUNTIME_DIR})/"
+  local endopts=0
+  for a in "$@"; do
+    if (( ! endopts )) && [[ $a == -- ]]; then endopts=1; continue; fi
+    if (( ! endopts )) && [[ $a == -* ]]; then opts+=("$a"); continue; fi
+    p=${a:a}   # absolute path, symlinks not resolved (rm removes the link)
+    if [[ $p =~ $ram_re ]]; then tmp+=("$a"); else keep+=("$a"); fi
+  done
+  local rc=0
+  (( ${#tmp} ))  && { command rm -r "${opts[@]}" -- "${tmp[@]}" || rc=$?; }
+  (( ${#keep} )) && { trash-put "${opts[@]}" -- "${keep[@]}" || rc=$?; }
+  return rc
+}
 alias tp='trash-put'
 alias trash='trash-put'
 alias tl='trash-list'
 alias trashlist='trash-list'
-alias tr='trash-restore'
+alias trr='trash-restore'   # not `tr`: that shadows coreutils tr in pipes
 alias trashrestore='trash-restore'
 alias te='trash-empty'
 alias trashempty='trash-empty'
@@ -89,3 +109,12 @@ if (( $+commands[yay] )); then
   alias yamir='yay -Syy'
   alias yaupd='yay -Sy'
 fi
+
+# --- yazi: `y` changes the shell's directory on quit (q); Q quits without cd ---
+function y() {
+  local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+  command rm -f -- "$tmp"
+}
