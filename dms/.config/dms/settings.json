@@ -202,5 +202,10 @@
     "dms_settings_search": {
       "trigger": "?"
     }
-  }
+  },
+  "acLockTimeout": 300,
+  "batteryLockTimeout": 300,
+  "acMonitorTimeout": 600,
+  "batteryMonitorTimeout": 600,
+  "lockBeforeSuspend": true
 }
