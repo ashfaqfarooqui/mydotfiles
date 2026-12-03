@@ -32,10 +32,10 @@ Stow the packages for apps that also write into their config folder with `--no-f
 stow --no-folding dms xdg nix direnv himalaya flux
 ```
 
-The `networkmanager`, `pacman` and `systemd` packages hold files for `/etc`. Stow them as root with the target `/`:
+The `networkmanager`, `pacman`, `sddm` and `systemd` packages hold files for `/etc`. Stow them as root with the target `/`:
 
 ```sh
-sudo stow -t / networkmanager pacman systemd
+sudo stow -t / networkmanager pacman sddm systemd
 ```
 
 Stow `claude` alone, with `--no-folding`, after `git-crypt unlock` (see the `claude/` row below):
@@ -85,6 +85,7 @@ stow --no-folding claude-archive
 | `pacman/` | `/etc/pacman.conf` (parallel downloads etc.) |
 | `qt6ct/` | Qt 6 theme config |
 | `rofi/` | [rofi](https://github.com/davatorium/rofi) launcher |
+| `sddm/` | `/etc` drop-in for the SDDM login screen: scales only the laptop panel (`eDP`) to 1.5x. Remove the old `/etc/sddm.conf.d/hdpi.conf` before you stow |
 | `scripts/` | Install scripts and utilities |
 | `sshs/` | [sshs](https://github.com/quantumsheep/sshs) SSH host manager |
 | `starship/` | [Starship](https://starship.rs/) shell prompt |
