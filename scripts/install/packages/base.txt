@@ -1,0 +1,14 @@
+# Base install: base system, kernel, firmware, microcode, boot loader,
+# file system tools.
+amd-ucode
+base
+base-devel
+btrfs-progs
+efibootmgr
+grub
+linux
+linux-firmware
+man-db
+nano
+ntfs-3g
+sof-firmware

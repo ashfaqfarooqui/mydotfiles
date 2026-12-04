@@ -1,0 +1,65 @@
+# The Hyprland session.
+
+# Compositor and session
+hypridle
+hyprland
+hyprlock
+hyprpaper
+hyprpicker
+hyprpolkitagent
+hyprshot
+hyprsunset
+polkit-kde-agent
+uwsm
+xorg-server
+xorg-xhost
+xorg-xinit
+
+# Bar and shell
+quickshell
+waybar
+
+# Portals and toolkit integration
+nwg-displays
+nwg-look
+qt5-wayland
+qt6-wayland
+qt6ct
+xdg-desktop-portal-gtk
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-wlr
+xdg-utils
+
+# Launchers
+rofi
+rofi-rbw
+wofi
+
+# Notifications
+dunst
+swaync
+
+# Tray applets and session helpers
+blueman
+brightnessctl
+cliphist
+gnome-keyring
+grim
+network-manager-applet
+pavucontrol
+slurp
+xclip
+
+# Fonts
+noto-fonts
+otf-font-awesome
+otf-overpass-nerd
+ttf-fira-code
+ttf-fira-sans
+ttf-firacode-nerd
+ttf-jetbrains-mono
+ttf-jetbrains-mono-nerd
+ttf-nerd-fonts-symbols
+ttf-nerd-fonts-symbols-common
+ttf-nerd-fonts-symbols-mono
+ttf-noto-nerd

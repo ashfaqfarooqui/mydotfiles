@@ -1,0 +1,51 @@
+# Foreign packages from the AUR. yay installs them.
+# A comment before each block gives the group of the packages below it.
+
+# base
+ntfsfixboot
+yay
+
+# system
+sddm-silent-theme
+
+# desktop
+catppuccin-cursors-mocha
+hyprshade
+ttf-aptos
+ttf-twemoji
+voxtype-bin
+wlogout
+wttrbar-bin
+
+# cli
+defuddle
+dnslookup-bin
+herdr-bin
+herdr-core-bin
+lazytailscale-bin
+
+# dev
+claude-code
+feluda-bin
+mongodb-bin
+mongodb-compass-bin
+mongosh-bin
+visual-studio-code-bin
+
+# apps
+amazingmarvin-appimage
+ampcast-bin
+claude-desktop
+dsnote
+flux-filemanager-git
+gconf
+localsend-bin
+paisa-bin
+teams-for-linux
+uhk-agent-appimage
+unrealtournament
+unrealtournament4
+ut2004-bin
+zen-browser-bin
+zoom
+zotero-bin

@@ -1,0 +1,77 @@
+# Terminal tools.
+
+# Tools the dotfiles use (DP-03 tool list)
+bat
+bottom
+direnv
+duf
+dust
+eza
+git
+lazygit
+neovim
+starship
+stow
+trash-cli
+uv
+yazi
+zoxide
+zsh
+
+# Shell, files, text
+age
+broot
+fd
+figlet
+git-crypt
+git-delta
+github-cli
+gitu
+gpg-tui
+graphicsmagick
+qrencode
+sd
+tesseract
+tmux
+tree
+vim
+w3m
+yq
+
+# Mail, spelling, money, music
+aerc
+beets
+himalaya
+hledger
+ispell
+isync
+msmtp
+
+# Passwords
+bitwarden-cli
+
+# Network and Bluetooth
+bandwhich
+bluetui
+ddgr
+gping
+iftop
+inetutils
+net-tools
+nethogs
+nmap
+openssh
+speedtest-cli
+sshfs
+sshs
+wget
+
+# System and hardware monitors
+amdgpu_top
+btop
+evtest
+fastfetch
+htop
+mesa-utils
+nvtop
+usbutils

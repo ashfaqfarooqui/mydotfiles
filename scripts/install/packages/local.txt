@@ -1,0 +1,7 @@
+# local
+# Foreign packages that are not in the AUR. The user built them by hand.
+# packages.sh install does not install them: build each one by hand.
+# drift and prune read this list.
+
+# apps
+herdr-app-desktop-bin

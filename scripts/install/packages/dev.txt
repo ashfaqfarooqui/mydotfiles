@@ -1,0 +1,63 @@
+# Compilers, tool chains, containers, language servers, checkers.
+
+# C and C++
+cppcheck
+doxygen
+
+# Rust
+cargo-nextest
+cargo-tarpaulin
+
+# Python
+pyright
+python-huggingface-hub
+python-pip
+ruff
+vulture
+
+# Other languages and libraries
+libxml2-legacy
+luarocks
+sassc
+tree-sitter-cli
+zig
+
+# Containers and emulation
+docker
+docker-buildx
+docker-compose
+lazydocker
+qemu-user-static
+qemu-user-static-binfmt
+
+# AMD GPU compute (ROCm)
+amdsmi
+rocm-hip-sdk
+rocm-smi-lib
+
+# Formal methods
+cudd
+ispin
+minisat
+spin
+z3
+
+# Documents and sites
+graphviz
+hugo
+texlive-bibtexextra
+texlive-binextra
+texlive-fontsrecommended
+texlive-latex
+texlive-latexextra
+texlive-latexrecommended
+zola
+
+# Project tools
+gitleaks
+hyperfine
+just
+mkcert
+opencode
+shellcheck
+tokei

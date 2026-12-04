@@ -1,0 +1,49 @@
+# GUI applications.
+
+# Terminals and editors
+emacs-wayland
+ghostty
+ghostty-shell-integration
+kitty
+zed
+
+# Web, chat, sync
+chromium
+discord
+firefoxpwa
+nextcloud-client
+
+# Office, documents, notes
+calibre
+evince
+libreoffice-fresh
+obsidian
+papers
+
+# Graphics and photos
+converseen
+gimp
+inkscape
+shotwell
+
+# Audio and video
+chromaprint
+mpv
+picard
+vlc
+
+# Remote desktop
+freerdp
+remmina
+
+# Passwords
+bitwarden
+
+# Hardware and disks
+gnome-firmware
+gparted
+rpi-imager
+solaar
+
+# Games
+steam
