@@ -1,0 +1,70 @@
+# Stow packages of this repo. scripts/dotfiles/bootstrap.sh reads this file.
+#
+# One line for each top-level folder that git tracks:
+#   <folder> <tag> [<flags>]
+#
+# Tags:
+#   cli      works without a graphical session; bootstrap.sh stows it
+#   desktop  needs a Wayland session or a GUI app; bootstrap.sh --desktop stows it
+#   system   files for /etc; never stow it (use scripts/install/root-config.sh)
+#   none     not a stow package
+#
+# Flags (comma-separated):
+#   no-folding  stow with --no-folding (apps write into these folders)
+#   crypt       git-crypt encrypts it; stow it only after git-crypt unlock
+
+# cli
+aerc            cli
+atuin           cli
+bat             cli
+btop            cli
+claude          cli      no-folding,crypt
+claude-archive  cli      no-folding
+direnv          cli      no-folding
+doom            cli
+fastfetch       cli
+git             cli
+gpg             cli      no-folding
+himalaya        cli      no-folding
+lazygit         cli
+mbsync          cli
+nix             cli      no-folding
+nvim            cli
+opencode        cli
+sshs            cli      no-folding,crypt
+starship        cli
+tmux            cli
+yazi            cli
+zsh             cli
+
+# desktop
+chromium        desktop
+dms             desktop  no-folding
+electron        desktop
+flux            desktop  no-folding
+ghostty         desktop
+gtk             desktop
+herdr-app       desktop
+hypr            desktop
+kitty           desktop
+qt6ct           desktop
+rofi            desktop
+swaync          desktop
+voxtype         desktop
+vscode          desktop  no-folding
+waybar          desktop
+wlogout         desktop
+xdg             desktop  no-folding
+zed             desktop
+
+# system
+networkmanager  system
+pacman          system
+sddm            system
+snapper         system
+systemd         system
+
+# none
+.git-crypt      none
+scripts         none
+Wallpapers      none
