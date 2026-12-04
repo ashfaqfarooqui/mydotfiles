@@ -30,7 +30,7 @@ lazygit         cli
 mbsync          cli
 nix             cli      no-folding
 nvim            cli
-opencode        cli
+opencode        cli      no-folding
 sshs            cli      no-folding,crypt
 starship        cli
 tmux            cli
@@ -42,10 +42,10 @@ chromium        desktop
 dms             desktop  no-folding
 electron        desktop
 flux            desktop  no-folding
-ghostty         desktop
+ghostty         desktop  no-folding
 gtk             desktop
 herdr-app       desktop
-hypr            desktop
+hypr            desktop  no-folding
 kitty           desktop
 qt6ct           desktop
 rofi            desktop
