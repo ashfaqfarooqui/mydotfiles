@@ -3,10 +3,12 @@
 # Tools the dotfiles use (DP-03 tool list)
 bat
 bottom
+curl
 direnv
 duf
 dust
 eza
+fzf
 git
 lazygit
 neovim
