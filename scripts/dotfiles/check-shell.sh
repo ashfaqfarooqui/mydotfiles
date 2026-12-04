@@ -19,7 +19,7 @@ repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # Base commands for the bare PATH: what a minimal Debian or Arch install always has,
 # plus zsh, git and curl, which the dotfiles need.
 base_commands=(
-    zsh git curl ls cat rm mkdir touch tty dirname env id uname sed awk grep head tr sort
+    zsh git curl ls cat rm mv mkdir touch tty dirname env id uname sed awk grep head tr sort
     find tput stat wc
 )
 
