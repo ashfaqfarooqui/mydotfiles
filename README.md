@@ -32,11 +32,14 @@ Stow the packages for apps that also write into their config folder with `--no-f
 stow --no-folding dms xdg nix direnv himalaya flux
 ```
 
-The `networkmanager`, `pacman`, `sddm` and `systemd` packages hold files for `/etc`. Stow them as root with the target `/`:
+The `networkmanager`, `pacman`, `sddm`, `systemd` and `snapper` packages hold files for `/etc`. Do not stow them. Root reads these files, and a link into the home folder lets a user process change what root runs. Install them as root-owned copies:
 
 ```sh
-sudo stow -t / networkmanager pacman sddm systemd
+scripts/install/root-config.sh check
+sudo scripts/install/root-config.sh install networkmanager pacman sddm systemd snapper
 ```
+
+The `check` mode shows if each target is `same`, `DIFF`, `MISSING` or a `LINK`. The `install` mode shows the diff and asks once for each package.
 
 Stow `claude` alone, with `--no-folding`, after `git-crypt unlock` (see the `claude/` row below):
 
