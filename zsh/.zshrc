@@ -150,7 +150,6 @@ worktree-status() {
 # Misc
 # ============================================================================
 
-OPENCODE_EXPERIMENTAL=true
 eval "$(direnv hook zsh)"
 
 # Pi
