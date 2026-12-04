@@ -1,0 +1,49 @@
+# System units that scripts/install/system.sh enables (sudo systemctl enable).
+# One unit on each line. A line that starts with '#' is a comment. Comments are
+# on their own lines, so `grep -v '^#'` gives only unit names. The comment above
+# each unit names the source of the unit file.
+#
+# Source of the list: `systemctl list-unit-files --state=enabled` on host 42,
+# 2026-12-04, plus the units of the TR runbooks.
+#
+# Units that are not in this list, and why:
+# - getty@.service, remote-fs.target, systemd-userdbd.socket: the install script
+#   of the systemd package enables them (/var/lib/pacman/local/systemd-*/install).
+# - NetworkManager.service: scripts/install/network.sh enables it, with iwd.service.
+# - NetworkManager-dispatcher.service, NetworkManager-wait-online.service: the
+#   Also= line of NetworkManager.service enables them. Stage 2 of
+#   scripts/boot/RUNBOOK.md disables NetworkManager-wait-online.service.
+# - systemd-resolved-varlink.socket, systemd-resolved-monitor.socket: the Also=
+#   line of systemd-resolved.service enables them.
+# - docker.service: stage 3 of scripts/boot/RUNBOOK.md replaces it with docker.socket.
+# - netbird.service: the manual netbird install made it. Stage 4b of
+#   scripts/install/TOOLS-RUNBOOK.md replaces it with netbird@main.service.
+#
+# The preset column of systemctl does not show what Arch enables. Arch does not
+# apply presets when pacman installs a package. Only the install script of a
+# package enables a unit.
+
+# package bluez
+bluetooth.service
+# package sddm
+sddm.service
+# package openssh
+sshd.service
+# package systemd
+systemd-resolved.service
+# package systemd
+systemd-timesyncd.service
+# package tailscale
+tailscaled.service
+# Nix installer: link to /nix/var/nix/profiles/default/lib/systemd/system/, no pacman package
+nix-daemon.socket
+# package docker; scripts/boot/RUNBOOK.md stage 3
+docker.socket
+# AUR package netbird; scripts/install/TOOLS-RUNBOOK.md stage 4b
+netbird@main.service
+# package snapper; scripts/snapper/RUNBOOK.md stage 4
+snapper-timeline.timer
+# package snapper; scripts/snapper/RUNBOOK.md stage 4
+snapper-cleanup.timer
+# package grub-btrfs; scripts/snapper/RUNBOOK.md stage 4
+grub-btrfsd.service

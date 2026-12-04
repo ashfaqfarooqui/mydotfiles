@@ -1,0 +1,32 @@
+# User units that scripts/install/system.sh enables (systemctl --user enable).
+# One unit on each line. A line that starts with '#' is a comment. Comments are
+# on their own lines, so `grep -v '^#'` gives only unit names. The comment above
+# each unit names the source of the unit file.
+#
+# Source of the list: `systemctl --user list-unit-files --state=enabled` on
+# host 42, 2026-12-04.
+#
+# Units that are not in this list, and why: the install script of the package
+# enables them for all users (`systemctl --global enable`, or a link in
+# /etc/systemd/user/), see /var/lib/pacman/local/<package>/install.
+# - pipewire.socket (pipewire), pipewire-pulse.socket (pipewire-pulse)
+# - wireplumber.service (wireplumber)
+# - xdg-user-dirs.service (xdg-user-dirs)
+# - gnome-keyring-daemon.socket (gnome-keyring)
+# - p11-kit-server.socket (p11-kit)
+# - speech-dispatcher.socket (speech-dispatcher)
+#
+# The preset column of `systemctl --user` shows "enabled" for every unit. The
+# user preset files have no "disable *" line, so the column does not show the
+# source.
+
+# package cliphist (/usr/lib/systemd/user/cliphist.service)
+cliphist.service
+# AUR package voxtype-bin. A copy in ~/.config/systemd/user/ overrides the packaged file.
+voxtype.service
+# this repository: package claude-archive (stow), claude-archive/.config/systemd/user/
+claude-archive.timer
+# not from a package and not from this repository: a copy of
+# ~/playground/claude-dashboard/contrib/campaign-dashboard.service in
+# ~/.config/systemd/user/. Copy it there before system.sh apply.
+campaign-dashboard.service
