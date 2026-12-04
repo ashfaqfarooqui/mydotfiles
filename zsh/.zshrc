@@ -1,6 +1,6 @@
 # ============================================================================
 # .zshrc — interactive shell orchestrator
-# Read via ZDOTDIR (set in ~/.zshenv → ~/mydotfiles/zsh)
+# Read via ZDOTDIR (set in ~/.zshenv → the zsh/ folder of this repo)
 # ============================================================================
 
 # --- Shell options ---
@@ -30,6 +30,7 @@ autoload -Uz compinit
 # dump (a valid dump is read, not rewritten, so its age would not reset).
 # Source: https://zsh.sourceforge.io/Doc/Release/Completion-System.html
 # (section "Initialization": compinit -C, compinit -d)
+mkdir -p "${XDG_CACHE_HOME}/zsh"
 _zcompdump="${XDG_CACHE_HOME}/zsh/zcompdump"
 _zcompdump_stale=( "$_zcompdump"(N.mh+24) )
 if [[ -f "$_zcompdump" && ${#_zcompdump_stale} -eq 0 ]]; then
@@ -43,9 +44,6 @@ unset _zcompdump_stale
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z-_}={A-Z_-}'  # hyphen-insensitive
 
-# --- SSH auth (Bitwarden agent) ---
-export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
-
 # --- Load modular config ---
 source "$ZDOTDIR/conf/plugins.zsh"
 source "$ZDOTDIR/conf/aliases.zsh"
@@ -58,14 +56,17 @@ source "$ZDOTDIR/conf/prompt.zsh"
 
 # uv / uvx — cached to avoid regenerating on every shell start
 # Delete the cache file to force a refresh after upgrading uv
-_uv_comp_cache="${XDG_CACHE_HOME}/zsh/uv-completions.zsh"
-if [[ ! -f "$_uv_comp_cache" ]]; then
-  uv generate-shell-completion zsh >  "$_uv_comp_cache"
-  uvx --generate-shell-completion zsh >> "$_uv_comp_cache"
+if (( $+commands[uv] )); then
+  _uv_comp_cache="${XDG_CACHE_HOME}/zsh/uv-completions.zsh"
+  if [[ ! -f "$_uv_comp_cache" ]]; then
+    uv generate-shell-completion zsh >  "$_uv_comp_cache"
+    uvx --generate-shell-completion zsh >> "$_uv_comp_cache"
+  fi
+  source "$_uv_comp_cache"
 fi
-source "$_uv_comp_cache"
 
 # opencode (yargs-based)
+if (( $+commands[opencode] )); then
 #compdef opencode
 ###-begin-opencode-completions-###
 _opencode_yargs_completions()
@@ -87,6 +88,7 @@ else
   compdef _opencode_yargs_completions opencode
 fi
 ###-end-opencode-completions-###
+fi
 
 # ============================================================================
 # Functions
@@ -96,7 +98,7 @@ fi
 ef() { fzf | xargs -r -I % $EDITOR % ;}
 
 # Fuzzy-find a dotfile and open it in $EDITOR
-ec() { du -a ~/mydotfiles/* | awk '{print $2}' | fzf | xargs -r $EDITOR ;}
+ec() { du -a "$DOTFILES"/* | awk '{print $2}' | fzf | xargs -r $EDITOR ;}
 
 # --- Git worktree helpers ---
 
@@ -141,7 +143,4 @@ worktree-status() {
 # Misc
 # ============================================================================
 
-eval "$(direnv hook zsh)"
-
-# Pi
-export PATH="/home/ashfaqf/.pi/agent/bin:$PATH"
+(( $+commands[direnv] )) && eval "$(direnv hook zsh)"

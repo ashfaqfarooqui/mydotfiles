@@ -3,11 +3,13 @@
 # ============================================================================
 
 # --- Zoxide (smart cd) — lazy-loaded on first use ---
-z() {
-  unfunction z
-  eval "$(zoxide init zsh)"
-  z "$@"
-}
+if (( $+commands[zoxide] )); then
+  z() {
+    unfunction z
+    eval "$(zoxide init zsh)"
+    z "$@"
+  }
+fi
 
 # --- Tmuxifier — lazy-loaded on first use ---
 tmuxifier() {
@@ -17,4 +19,4 @@ tmuxifier() {
 }
 
 # --- Starship prompt (fast enough to load eagerly) ---
-eval "$(starship init zsh)"
+(( $+commands[starship] )) && eval "$(starship init zsh)"

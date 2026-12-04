@@ -73,10 +73,10 @@ _plugin_load MichaelAquilina zsh-you-should-use
 
 # fzf shell integration — keybindings (Ctrl-T, Alt-C) and completion
 # Must come BEFORE atuin so atuin can overwrite Ctrl-R
-eval "$(fzf --zsh)"
+(( $+commands[fzf] )) && eval "$(fzf --zsh)"
 
 # Atuin — history search, replaces Ctrl-R (must be after fzf to win the binding)
-eval "$(atuin init zsh)"
+(( $+commands[atuin] )) && eval "$(atuin init zsh)"
 
 # Fast syntax highlighting — drop-in replacement for zsh-syntax-highlighting, MUST be last
 _plugin_load zdharma-continuum fast-syntax-highlighting
