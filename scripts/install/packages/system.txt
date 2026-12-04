@@ -5,6 +5,7 @@ dnsmasq
 iw
 iwd
 openresolv
+tailscale
 wireguard-tools
 wireless_tools
 wpa_supplicant
