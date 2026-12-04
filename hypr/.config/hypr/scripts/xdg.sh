@@ -18,10 +18,23 @@ killall xdg-desktop-portal-wlr
 killall xdg-desktop-portal
 sleep 1
 
+# Print the first existing path of a portal binary. Arch uses /usr/lib,
+# Debian and Fedora use /usr/libexec.
+portal_path() {
+    for dir in /usr/lib /usr/libexec; do
+        if [ -x "$dir/$1" ]; then
+            echo "$dir/$1"
+            return
+        fi
+    done
+}
+
 # start xdg-desktop-portal-hyprland
-/usr/lib/xdg-desktop-portal-hyprland &
+hyprland_portal=$(portal_path xdg-desktop-portal-hyprland)
+[ -n "$hyprland_portal" ] && "$hyprland_portal" &
 sleep 2
 
 # start xdg-desktop-portal
-/usr/lib/xdg-desktop-portal &
+portal=$(portal_path xdg-desktop-portal)
+[ -n "$portal" ] && "$portal" &
 sleep 1

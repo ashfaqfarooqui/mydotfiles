@@ -107,4 +107,4 @@
 	helper = store
 [hook "secret-scan"]
 	event = pre-push
-	command = /home/ashfaqf/.config/git/hooks/pre-push-secrets
+	command = $HOME/.config/git/hooks/pre-push-secrets

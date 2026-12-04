@@ -103,8 +103,8 @@
                 "kitty": "<span foreground='#a6e3a1'> </span> Kitty",
                 "Alacritty": "<span foreground='#a6e3a1'> </span> Alacritty",
                 "Wezterm": "<span foreground='#a6e3a1'> </span> Wezterm",
-                "ashfaqf@42:(.*)": "<span foreground='#a6e3a1'> </span> $1",
-                "(.*)ashfaqf@42:~": "<span foreground='#a6e3a1'> </span> Home",
+                "[^@ :]+@[^: ]+:(.*)": "<span foreground='#a6e3a1'> </span> $1",
+                "(.*)[^@ :]+@[^: ]+:~": "<span foreground='#a6e3a1'> </span> Home",
 
                 // --- Browsers (specific before generic) ---
                 "(.*) — Mozilla Firefox": "<span foreground='#f38ba8'>󰈹 </span> $1",
@@ -534,8 +534,8 @@
                 "kitty": "<span foreground='#a6e3a1'> </span> Kitty",
                 "Alacritty": "<span foreground='#a6e3a1'> </span> Alacritty",
                 "Wezterm": "<span foreground='#a6e3a1'> </span> Wezterm",
-                "ashfaqf@42:(.*)": "<span foreground='#a6e3a1'> </span> $1",
-                "(.*)ashfaqf@42:~": "<span foreground='#a6e3a1'> </span> Home",
+                "[^@ :]+@[^: ]+:(.*)": "<span foreground='#a6e3a1'> </span> $1",
+                "(.*)[^@ :]+@[^: ]+:~": "<span foreground='#a6e3a1'> </span> Home",
 
                 // --- Browsers (specific before generic) ---
                 "(.*) — Mozilla Firefox": "<span foreground='#f38ba8'>󰈹 </span> $1",
