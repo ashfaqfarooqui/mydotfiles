@@ -25,11 +25,17 @@ sudo systemctl mask --now wpa_supplicant.service
 sudo systemctl mask --now systemd-networkd.socket systemd-networkd.service \
     systemd-networkd-wait-online.service
 
+wait_online_was=$(systemctl is-enabled NetworkManager-wait-online.service 2>/dev/null || true)
+
 # 3. Start the stack that stays.
 sudo systemctl enable --now iwd.service NetworkManager.service
 sudo systemctl restart NetworkManager.service
 
-echo
-echo "Check:"
-systemctl is-active iwd NetworkManager wpa_supplicant systemd-networkd || true
-iw dev wlan0 get power_save || true
+# Keep NetworkManager-wait-online as it was (scripts/boot/RUNBOOK.md, stage 2).
+# NetworkManager.service has Also=NetworkManager-wait-online.service in [Install],
+# so the enable in step 3 turns this unit on (systemd.unit(5), Also=). If the user
+# disabled it, disable it again. "masked" stays as it is. is-enabled states: systemctl(1),
+# table "is-enabled output".
+if [ "$wait_online_was" = disabled ]; then
+    sudo systemctl disable NetworkManager-wait-online.service
+fi
