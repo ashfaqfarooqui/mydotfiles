@@ -317,7 +317,7 @@ owns:
 ```bash
 sudo rm /etc/snap-pac.ini /etc/default/grub-btrfs/config
 sudo pacman -S snap-pac grub-btrfs
-sudo rm /etc/pacman.d/hooks/55-bootbackup_pre.hook /etc/pacman.d/hooks/95-bootbackup_post.hook
+sudo rm /etc/pacman.d/hooks/04-bootbackup_pre.hook /etc/pacman.d/hooks/95-bootbackup_post.hook
 sudo rm /etc/mkinitcpio.conf.d/grub-btrfs-overlayfs.conf
 sudo pacman -Rns snap-pac grub-btrfs inotify-tools            # only to remove the packages too
 ```
@@ -515,10 +515,12 @@ procedure.
 snapshot has the modules of the old kernel. Thus copy back the `/.bootbackup` folder whose
 kernel is the kernel of the snapshot.
 
-The snap-pac pre hook (`05-snap-pac-pre.hook`) runs before `55-bootbackup_pre.hook`, because
-pacman runs hooks in the alphabetical order of their names [alpm-hooks(5)]. Thus the pre
-snapshot of a kernel update does not contain the `_pre` folder of the same update. The current
-`@` (later `@.broken`) contains all folders. The steps below take the folder from `@.broken`.
+The hook `04-bootbackup_pre.hook` runs before the snap-pac pre hook (`05-snap-pac-pre.hook`),
+because pacman runs hooks in the alphabetical order of their names [alpm-hooks(5)]. Thus the pre
+snapshot of a kernel update contains the `_pre` folder of the same update. The steps below take
+the folder from the new `@`, which is the copy of the snapshot. If the snapshot has no matching
+folder, take it from `@.broken`. The current `@` (later `@.broken`) contains all folders. A
+snapshot from before this rename has no `_pre` folder of its own update.
 
 Boot the Arch Linux live USB. Then:
 
@@ -540,7 +542,8 @@ mount /dev/nvme0n1p1 /mnt/new/boot
 # Find the /.bootbackup folder with the same kernel as the snapshot.
 ls /mnt/new/usr/lib/modules
 K=<the version from ls>
-for d in /mnt/top/@.broken/.bootbackup/*/; do
+# First try the folders in the snapshot. If none matches, use /mnt/top/@.broken/.bootbackup.
+for d in /mnt/new/.bootbackup/*/ /mnt/top/@.broken/.bootbackup/*/; do
   cmp -s "/mnt/new/usr/lib/modules/$K/vmlinuz" "$d/vmlinuz-linux" && echo "match: $d"
 done
 B=<the newest folder with "match">

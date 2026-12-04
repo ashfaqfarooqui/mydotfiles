@@ -1,6 +1,10 @@
 # Source: Arch Wiki "System backup", section "Snapshots and /boot partition",
 # https://wiki.archlinux.org/title/System_backup#Snapshots_and_/boot_partition
-# Text unchanged. The wiki already uses /.bootbackup as the target.
+# Only the file name differs from the wiki, which uses the prefix 55. pacman runs hooks in the
+# alphabetical order of their file names (alpm-hooks(5)). The snap-pac 3.0.1 FAQ says to use a
+# prefix below 05, so that this hook runs before 05-snap-pac-pre.hook. Then the pre snapshot
+# contains the /.bootbackup folder of the same update.
+# https://github.com/wesbarnett/snap-pac/blob/3.0.1/docs/source/faq.rst
 [Trigger]
 Operation = Upgrade
 Operation = Install
