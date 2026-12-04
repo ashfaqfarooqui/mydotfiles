@@ -127,7 +127,6 @@ The tag comes from `stow-packages.txt`.
 | `doom/` | cli | [Doom Emacs](https://github.com/doomemacs/doomemacs) config |
 | `electron/` | desktop | Electron app flags (Wayland) |
 | `fastfetch/` | cli | [fastfetch](https://github.com/fastfetch-cli/fastfetch) system info |
-| `flux/` | desktop | [Flux](https://github.com/killown/flux) GUI file manager: `config.toml` and the right-click menu `menu.rs` (`SUPER+E`) |
 | `ghostty/` | desktop | [Ghostty](https://ghostty.org/) terminal emulator |
 | `git/` | cli | Git config and aliases, global ignore file (`~/.config/git/ignore`), global pre-push secret scan (`~/.config/git/hooks/pre-push-secrets`, needs `gitleaks`; turned on by `[hook "secret-scan"]` in `.gitconfig`) |
 | `gpg/` | cli | GPG agent config |

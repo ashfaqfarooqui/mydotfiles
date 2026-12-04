@@ -39,6 +39,9 @@ remmina
 # Passwords
 bitwarden
 
+# Files
+nautilus
+
 # Hardware and disks
 gnome-firmware
 gparted

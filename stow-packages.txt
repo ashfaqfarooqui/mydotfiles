@@ -41,7 +41,6 @@ zsh             cli
 chromium        desktop
 dms             desktop  no-folding
 electron        desktop
-flux            desktop  no-folding
 ghostty         desktop  no-folding
 gtk             desktop
 herdr-app       desktop

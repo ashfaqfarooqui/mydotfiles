@@ -11,5 +11,5 @@ desc = "Go to Documents"
 
 [[mgr.prepend_keymap]]
 on   = "<C-e>"
-run  = 'shell --orphan -- flux-fm --cwd "$PWD"'
-desc = "Open current folder in Flux"
+run  = 'shell --orphan -- nautilus "$PWD"'
+desc = "Open current folder in Nautilus"
