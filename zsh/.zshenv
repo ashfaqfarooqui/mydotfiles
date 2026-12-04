@@ -39,4 +39,8 @@ export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:+${LD_LIBRARY_PATH}:}/opt/rocm/lib:/op
 # Guarded to avoid double-sourcing when .profile was already run by the DM
 [[ -z "$CARGO_ENV_LOADED" ]] && . "$HOME/.cargo/env"     && export CARGO_ENV_LOADED=1
 [[ -z "$LOCAL_BIN_LOADED" ]] && . "$HOME/.local/bin/env" && export LOCAL_BIN_LOADED=1
-[[ -z "$ATUIN_ENV_LOADED" ]] && . "$HOME/.atuin/bin/env" && export ATUIN_ENV_LOADED=1
+
+# NetBird from the AUR package runs as netbird@main.service with its socket at
+# /var/run/netbird/main.sock; the CLI default is /var/run/netbird.sock. The CLI reads
+# each flag from NB_<FLAG> (client/cmd/root.go, SetFlagsFromEnvVars, v0.84.1).
+[[ -S /var/run/netbird/main.sock ]] && export NB_DAEMON_ADDR=unix:///var/run/netbird/main.sock

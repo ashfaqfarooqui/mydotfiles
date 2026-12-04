@@ -25,9 +25,9 @@ yay -S eza --needed
 yay -S obsidian --needed
 yay -S curl --needed
 # rust
-#curl --proto '=https' --tlsv1.2 https://sh.rustup.rs | sh
+sudo pacman -S rustup --needed
 #curl -LsSf https://astral.sh/uv/install.sh | sh
-#curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | shcurl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
+sudo pacman -S atuin --needed
 
 yay -S teams-for-linux --needed
 yay -S uv --needed

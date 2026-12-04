@@ -65,15 +65,6 @@ if [[ ! -f "$_uv_comp_cache" ]]; then
 fi
 source "$_uv_comp_cache"
 
-# entire CLI — same cache pattern as uv; regenerated when the binary is newer
-_entire_comp_cache="${XDG_CACHE_HOME}/zsh/entire-completions.zsh"
-if (( $+commands[entire] )); then
-  if [[ ! -f "$_entire_comp_cache" || "${commands[entire]}" -nt "$_entire_comp_cache" ]]; then
-    entire completion zsh > "$_entire_comp_cache"
-  fi
-  source "$_entire_comp_cache"
-fi
-
 # opencode (yargs-based)
 #compdef opencode
 ###-begin-opencode-completions-###

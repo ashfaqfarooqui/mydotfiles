@@ -129,7 +129,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ## atuin
 
 ```sh
-curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
+sudo pacman -S atuin
 ```
 
 ## tmux plugin manager
