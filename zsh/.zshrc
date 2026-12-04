@@ -25,7 +25,20 @@ fpath=(~/.zsh/completions ~/.zfunc "${XDG_DATA_HOME}/zsh/completions" $fpath)
 
 # Single compinit call — dump cached to XDG cache dir
 autoload -Uz compinit
-compinit -d "${XDG_CACHE_HOME}/zsh/zcompdump"
+# Dump younger than 24 h: compinit -C skips the security check and the
+# function-count check. Older or missing dump: full compinit, then touch the
+# dump (a valid dump is read, not rewritten, so its age would not reset).
+# Source: https://zsh.sourceforge.io/Doc/Release/Completion-System.html
+# (section "Initialization": compinit -C, compinit -d)
+_zcompdump="${XDG_CACHE_HOME}/zsh/zcompdump"
+_zcompdump_stale=( "$_zcompdump"(N.mh+24) )
+if [[ -f "$_zcompdump" && ${#_zcompdump_stale} -eq 0 ]]; then
+  compinit -C -d "$_zcompdump"
+else
+  compinit -d "$_zcompdump"
+  touch "$_zcompdump"
+fi
+unset _zcompdump_stale
 
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z-_}={A-Z_-}'  # hyphen-insensitive
@@ -52,8 +65,14 @@ if [[ ! -f "$_uv_comp_cache" ]]; then
 fi
 source "$_uv_comp_cache"
 
-# entire CLI
-source <(entire completion zsh)
+# entire CLI — same cache pattern as uv; regenerated when the binary is newer
+_entire_comp_cache="${XDG_CACHE_HOME}/zsh/entire-completions.zsh"
+if (( $+commands[entire] )); then
+  if [[ ! -f "$_entire_comp_cache" || "${commands[entire]}" -nt "$_entire_comp_cache" ]]; then
+    entire completion zsh > "$_entire_comp_cache"
+  fi
+  source "$_entire_comp_cache"
+fi
 
 # opencode (yargs-based)
 #compdef opencode
