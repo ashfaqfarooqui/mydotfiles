@@ -37,6 +37,26 @@ echo
 mount_state /.snapshots
 mount_state /var/lib/docker
 
+section "free space on /"
+space_limit=90 # percent used; WARN at or above this (D10)
+if usage=$(btrfs filesystem usage -b / 2>/dev/null); then
+    used=$(sed -n 's/^[[:space:]]*Used:[[:space:]]*\([0-9]*\).*/\1/p' <<<"$usage")
+    free_est=$(sed -n 's/^[[:space:]]*Free (estimated):[[:space:]]*\([0-9]*\).*/\1/p' <<<"$usage")
+    free_df=$(sed -n 's/^[[:space:]]*Free (statfs, df):[[:space:]]*\([0-9]*\).*/\1/p' <<<"$usage")
+    if [[ -n $used && -n $free_est && -n $free_df ]]; then
+        printf 'Free (estimated): %s GiB\n' "$(awk -v b="$free_est" 'BEGIN { printf "%.2f", b / 2^30 }')"
+        pct=$(awk -v u="$used" -v f="$free_df" 'BEGIN { printf "%.1f", 100 * u / (u + f) }')
+        printf 'used: %s %% (limit %s %%)\n' "$pct" "$space_limit"
+        if awk -v p="$pct" -v l="$space_limit" 'BEGIN { exit !(p >= l) }'; then
+            printf 'WARN: / is %s %% used\n' "$pct"
+        fi
+    else
+        echo "btrfs filesystem usage / has no Used or Free line"
+    fi
+else
+    echo "btrfs filesystem usage / failed"
+fi
+
 section "packages"
 for pkg in snapper snap-pac grub-btrfs inotify-tools rsync timeshift cronie; do
     package_state "$pkg"
