@@ -1,7 +1,8 @@
 // Zed settings
 // https://zed.dev/docs/configuring-zed
 {
-  "redact_private_values": false,
+  // Hide values in .env and similar files (safe for screen sharing)
+  "redact_private_values": true,
   "agent_servers": {
     "opencode": {
       "default_config_options": {
@@ -11,9 +12,6 @@
       },
       "type": "registry",
       "favorite_config_option_values": {
-        "model": [
-          "github-copilot/claude-sonnet-4.5"
-        ],
         "effort": [
           "high"
         ]
@@ -42,24 +40,78 @@
     "light": "One Light",
     "dark": "Catppuccin Mocha"
   },
-  "icon_theme": "Colored Zed Icons Theme Dark",
+  "icon_theme": "Catppuccin Mocha",
+  // Markdown: dim long URLs, give inline code a background
+  "theme_overrides": {
+    "Catppuccin Mocha": {
+      "syntax": {
+        "link_uri": { "color": "#6c7086", "font_style": "italic" },
+        "text.literal": { "color": "#a6e3a1", "background_color": "#313244" }
+      }
+    }
+  },
+
+  // Markdown preview: prose font for text, mono font for code
+  "markdown_preview": {
+    "font_family": "Adwaita Sans",
+    "code_font_family": "JetBrainsMono Nerd Font",
+    "font_size": 16,
+    "heading_font_weight": 700,
+    "open_markdown_files_in_preview": true,
+    "limit_content_width": true,
+    "max_width": 760
+  },
+  "mermaid_font_family": "Adwaita Sans",
+
+  // Writing mode (toggle: space z)
+  "centered_layout": {
+    "left_padding": 0.2,
+    "right_padding": 0.2
+  },
 
   // Editor behaviour
   "vim_mode": true,
   "base_keymap": "VSCode",
   "relative_line_numbers": "enabled",
-  "scrolloff": 8,
+  // Zed's name for vim's scrolloff
+  "vertical_scroll_margin": 8,
   "tab_size": 4,
   "hard_tabs": false,
   "soft_wrap": "editor_width",
   "show_whitespaces": "selection",
   "cursor_blink": false,
 
-  // Saving
-  "autosave": "on_focus_change",
+  // Look: quieter chrome, clear active pane
+  "title_bar": {
+    "show_branch_status_icon": true,
+    "show_onboarding_banner": false,
+    "show_user_picture": false,
+    "show_sign_in": false
+  },
+  "toolbar": {
+    "quick_actions": false,
+    "selections_menu": false
+  },
+  "tab_bar": {
+    "show_nav_history_buttons": false
+  },
+  "active_pane_modifiers": {
+    "inactive_opacity": 0.85,
+    "border_size": 1.0
+  },
+  "indent_guides": {
+    "coloring": "indent_aware"
+  },
+  "minimap": {
+    "show": "auto",
+    "thumb": "hover"
+  },
+
+  // Saving. Saves after a delay do not run the formatter; :w does.
+  "autosave": { "after_delay": { "milliseconds": 1000 } },
   "format_on_save": "on",
   "ensure_final_newline_on_save": true,
-  "trim_trailing_whitespace_on_save": true,
+  "remove_trailing_whitespace_on_save": true,
 
   // Git
   "git": {
@@ -96,7 +148,7 @@
   // Which-key
   "which_key": {
     "enabled": true,
-    "delay_ms": 500
+    "delay_ms": 250
   },
 
   // Panels
@@ -117,28 +169,40 @@
   },
   "agent": {
     "dock": "right",
-    "single_file_review": true,
-    "new_thread_location": "new_worktree"
+    "single_file_review": true
   },
 
   // Terminal
   "terminal": {
     "shell": "system",
     "font_family": "JetBrainsMono Nerd Font",
+    "font_fallbacks": ["Symbols Nerd Font Mono", "Noto Color Emoji"],
     "font_size": 13
   },
 
   // Misc
   "session": {
-    "trust_all_worktrees": true
+    // Ask before starting language servers in a new project
+    "trust_all_worktrees": false
   },
-  "proxy": "",
   "status_bar": {
     "active_encoding_button": "enabled"
   },
 
   // Language overrides
   "languages": {
+    "Markdown": {
+      "soft_wrap": "bounded",
+      "preferred_line_length": 80,
+      "show_wrap_guides": false,
+      "format_on_save": "off",
+      "remove_trailing_whitespace_on_save": false,
+      "show_whitespaces": "none",
+      "indent_guides": { "enabled": false }
+    },
+    "Nix": {
+      "language_servers": ["nixd", "!nil"]
+    },
     "Rust": {
       "tab_size": 4,
       "format_on_save": "on"
@@ -147,6 +211,13 @@
 
   // LSP
   "lsp": {
+    "nixd": {
+      "initialization_options": {
+        "formatting": {
+          "command": ["nixfmt"]
+        }
+      }
+    },
     "rust-analyzer": {
       "settings": {
         "cargo": {

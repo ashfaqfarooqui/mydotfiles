@@ -17,9 +17,67 @@
       "ctrl-u": ["workspace::SendKeystrokes", "ctrl-u z z"],
       // Centre on next/prev search match (nzzzv / Nzzzv)
       "n": ["workspace::SendKeystrokes", "n z z"],
-      "shift-n": ["workspace::SendKeystrokes", "N z z"],
-      // Clear search highlight on Esc
-      "escape": "editor::CancelLanguageServerWork"
+      "shift-n": ["workspace::SendKeystrokes", "N z z"]
+      // Esc: Zed's default (editor::Cancel) already clears search highlights
+    }
+  },
+
+  // Leader menu (LazyVim style). Press space and wait: which-key lists these.
+  // Action names checked against Zed v1.31.0 default keymaps.
+  {
+    "context": "Editor && vim_mode == normal",
+    "bindings": {
+      // Files and buffers
+      "space space": "file_finder::Toggle",
+      "space f f": "file_finder::Toggle",
+      "space ,": "tab_switcher::Toggle",
+      "space b b": "tab_switcher::Toggle",
+      "space e": "project_panel::ToggleFocus",
+
+      // Search
+      "space /": "pane::DeploySearch",
+      "space s g": "pane::DeploySearch",
+      "space s s": "outline::Toggle",
+      "space s shift-s": "project_symbols::Toggle",
+
+      // Git
+      "space g g": "git_panel::ToggleFocus",
+      "space g d": "git::Diff",
+      "space g b": "editor::ToggleGitBlameInline",
+      "space g shift-b": "git::Blame",
+
+      // Code
+      "space c a": "editor::ToggleCodeActions",
+      "space c r": "editor::Rename",
+      "space c f": "editor::Format",
+      "space c d": "diagnostics::Deploy",
+
+      // Agent
+      "space a a": "agent::ToggleFocus",
+      "space a i": "assistant::InlineAssist",
+
+      // Terminal
+      "space t t": "terminal_panel::Toggle",
+
+      // Windows
+      "space w v": "pane::SplitRight",
+      "space w s": "pane::SplitDown",
+      "space w q": "pane::CloseActiveItem",
+
+      // UI toggles
+      "space u w": "editor::ToggleSoftWrap",
+      "space u n": "editor::ToggleLineNumbers",
+      "space u h": "editor::ToggleInlayHints",
+      "space z": "workspace::ToggleCenteredLayout"
+    }
+  },
+
+  // Markdown preview (the default ctrl-k v clashes with ctrl-k pane-up below)
+  {
+    "context": "Editor && vim_mode == normal && extension == md",
+    "bindings": {
+      "space m p": "markdown::OpenPreviewToTheSide",
+      "space m o": "markdown::OpenPreview"
     }
   },
 
