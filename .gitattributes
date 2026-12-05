@@ -1,1 +1,2 @@
 claude/** filter=git-crypt diff=git-crypt
+sshs/** filter=git-crypt diff=git-crypt
