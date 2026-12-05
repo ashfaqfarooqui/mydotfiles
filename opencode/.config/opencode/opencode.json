@@ -1,0 +1,36 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "local/qwen4-35b",
+  "providers": {
+    "local": {
+      "name": "Local llama.cpp",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://localhost:8082/v1" },
+      "models": {
+        "qwen4-35b": {
+          "name": "Qwen4 35B-A3B",
+          "modelID": "/models/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+          "limit": { "context": 65024, "output": 8192 }
+        }
+      }
+    }
+  },
+  "compaction": {
+    "auto": true
+  },
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "ask" },
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "ask" },
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "grep", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git *", "effect": "allow" },
+    { "action": "shell", "resource": "git commit *", "effect": "ask" },
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "rm *", "effect": "deny" }
+  ],
+  "watcher": {
+    "ignore": ["node_modules/**", ".git/**"]
+  }
+}
