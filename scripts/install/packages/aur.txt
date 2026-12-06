@@ -24,6 +24,7 @@ herdr-bin
 herdr-core-bin
 lazytailscale-bin
 netbird-bin
+strata-bin
 
 # dev
 cargo-mutants

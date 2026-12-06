@@ -25,6 +25,15 @@ sassc
 tree-sitter-cli
 zig
 
+# Language servers and formatters (editors)
+lua-language-server
+marksman
+stylua
+taplo-cli
+texlab
+vscode-json-languageserver
+yaml-language-server
+
 # Containers and emulation
 docker
 docker-buildx
@@ -48,6 +57,7 @@ z3
 # Documents and sites
 graphviz
 hugo
+mermaid-cli
 texlive-bibtexextra
 texlive-binextra
 texlive-fontsrecommended

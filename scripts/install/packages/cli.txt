@@ -78,4 +78,5 @@ fastfetch
 htop
 mesa-utils
 nvtop
+procs
 usbutils
