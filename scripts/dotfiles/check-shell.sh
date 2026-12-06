@@ -40,7 +40,7 @@ done
 [[ $repo_at != /* && $repo_at != *..* ]] || { echo "--repo-at must be a relative path without '..'" >&2; exit 2; }
 
 # Not under /tmp: the rm function sends /tmp paths to plain rm, so the rm probe would never
-# reach trash-put (F11).
+# reach trash-put. A missing trash-put must show here, as missing zoxide or eza do.
 tmp_home="$(mktemp -d -p /var/tmp)"
 trap 'rm -rf "$tmp_home"' EXIT
 

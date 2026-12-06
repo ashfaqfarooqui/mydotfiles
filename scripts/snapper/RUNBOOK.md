@@ -3,7 +3,8 @@
 You run this runbook by hand. Do the stages in order. Do not go to the next stage until the
 **Check** of the stage passes. Each stage has a **Back out** line that undoes it.
 
-Goal (findings F1 and F33, decisions D1 to D3 of the campaign):
+Goal: Timeshift takes no snapshot on this machine. It runs from cron, but the cronie service is
+off. Replace Timeshift with snapper, with these choices of the user:
 
 - snapper takes snapshots of `/` (subvolume `@`) only. `/home` gets no snapper config.
 - `/var/lib/docker` moves to a new subvolume `@docker` before the hourly snapshots start.
@@ -137,7 +138,7 @@ sudo systemctl daemon-reload                                  # [systemd-fstab-g
 sudo mount /var/lib/docker
 sudo umount /mnt/btrfs-top
 
-# 6. Start docker. This works for docker.service and for docker.socket (TR-04).
+# 6. Start docker. This works for docker.service and for docker.socket (scripts/boot/RUNBOOK.md).
 sudo systemctl start docker.service                           # [systemctl(1)] start
 ```
 
@@ -459,8 +460,8 @@ scripts/snapper/check.sh
 - Section `snapper -c root list`: on the next day, `timeline` snapshots are in the list.
 
 **Back out:** `sudo pacman -S timeshift` installs Timeshift and cronie again, with the default
-settings. The old settings are gone. Timeshift took no snapshot on this machine (finding F1),
-so you lose no snapshot.
+settings. The old settings are gone. Timeshift took no snapshot on this machine (the cronie
+service was off), so you lose no snapshot.
 
 ### One week later
 

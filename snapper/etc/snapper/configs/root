@@ -1,5 +1,5 @@
 # Source: https://github.com/openSUSE/snapper/blob/v0.13.2/data/default-config (snapper 0.13.2-2, as shipped by Arch).
-# Overrides from TR-01: ALLOW_USERS, SYNC_ACL, NUMBER_LIMIT, NUMBER_LIMIT_IMPORTANT,
+# Keys changed from the upstream default: ALLOW_USERS, SYNC_ACL, NUMBER_LIMIT, NUMBER_LIMIT_IMPORTANT,
 # TIMELINE_MIN_AGE, TIMELINE_LIMIT_HOURLY/DAILY/WEEKLY/MONTHLY/YEARLY. Keys: snapper-configs(5).
 
 # subvolume to snapshot

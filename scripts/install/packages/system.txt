@@ -37,7 +37,7 @@ power-profiles-daemon
 smartmontools
 zram-generator
 
-# Snapshots. TR-03 replaces timeshift with snapper.
+# Snapshots. scripts/snapper/RUNBOOK.md replaces timeshift with snapper.
 timeshift
 
 # Display manager

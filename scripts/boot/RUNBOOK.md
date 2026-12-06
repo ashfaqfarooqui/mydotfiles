@@ -3,7 +3,8 @@
 You run this runbook by hand, as root where a command has `sudo`. Do the stages in order. Do not
 go to the next stage until the **Check** of the stage passes.
 
-Goal: reduce the boot time that comes from three things (findings F34 and F36):
+Goal: reduce the boot time that comes from three things (measured with `systemd-analyze` and
+`journalctl -b -p warning` on 2026-12-04):
 
 - GRUB waits 5 s at the menu (loader 5.3 s).
 - `NetworkManager-wait-online.service` takes 5.9 s, then `docker.service` takes 5.4 s. This is one
@@ -49,8 +50,8 @@ Choice: `GRUB_TIMEOUT=2` and `GRUB_TIMEOUT_STYLE=menu`.
 - The GRUB manual says that with style `menu` the menu shows first, then the timeout runs, and a
   key press stops the countdown. You see the menu and you can stop it.
 - With `hidden` or `countdown`, the menu shows only after ESC, F4 or SHIFT. A missed key press
-  boots the default entry. The grub-btrfs snapshot entries (TR-03) are in this menu. You need
-  them most when the system does not boot, so keep the menu visible.
+  boots the default entry. This menu holds the snapshot entries that `scripts/snapper/RUNBOOK.md`
+  adds with grub-btrfs. You need them most when the system does not boot, so keep the menu visible.
 - `GRUB_TIMEOUT=0` skips the menu. Do not use it, because you could not reach the snapshot entries.
 - 2 s instead of 5 s saves about 3 s. A value of 1 s saves 4 s, but you can miss the key press.
   Change the number in the `sed` line if you want a different value.

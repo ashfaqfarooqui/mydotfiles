@@ -8,7 +8,8 @@ true.
 `scripts/install/system.sh check` runs each check of this list and prints `PASS` or `FAIL`.
 You do not need root for a check. `system.sh apply` stops on the first `FAIL`.
 
-Source: finding F19 of the dotfiles-portability campaign.
+Why this list exists: the root packages assume one base install. If an item is not true, the
+last column tells what breaks.
 
 ## Checklist
 

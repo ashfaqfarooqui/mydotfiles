@@ -1,6 +1,6 @@
 # Terminal tools.
 
-# Tools the dotfiles use (DP-03 tool list)
+# Tools the dotfiles use: the zsh config, its aliases and the dotfiles scripts call them.
 atuin
 bat
 bottom

@@ -39,7 +39,7 @@ tailscaled.service
 nix-daemon.socket
 # package docker; scripts/boot/RUNBOOK.md stage 3
 docker.socket
-# AUR package netbird; it replaces the netbird.service of the manual install
+# AUR package netbird-bin; it replaces the netbird.service of the manual install
 netbird@main.service
 # package snapper; scripts/snapper/RUNBOOK.md stage 4
 snapper-timeline.timer

@@ -38,7 +38,7 @@ mount_state /.snapshots
 mount_state /var/lib/docker
 
 section "free space on /"
-space_limit=90 # percent used; WARN at or above this (D10)
+space_limit=90 # percent used; WARN at or above this. QGROUP is empty, so snapper does not limit space
 if usage=$(btrfs filesystem usage -b / 2>/dev/null); then
     used=$(sed -n 's/^[[:space:]]*Used:[[:space:]]*\([0-9]*\).*/\1/p' <<<"$usage")
     free_est=$(sed -n 's/^[[:space:]]*Free (estimated):[[:space:]]*\([0-9]*\).*/\1/p' <<<"$usage")
