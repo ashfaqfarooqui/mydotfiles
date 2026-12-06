@@ -16,8 +16,8 @@
 # - systemd-resolved-varlink.socket, systemd-resolved-monitor.socket: the Also=
 #   line of systemd-resolved.service enables them.
 # - docker.service: stage 3 of scripts/boot/RUNBOOK.md replaces it with docker.socket.
-# - netbird.service: the manual netbird install made it. Stage 4b of
-#   scripts/install/TOOLS-RUNBOOK.md replaces it with netbird@main.service.
+# - netbird.service: the manual netbird install made it. The netbird@main.service
+#   unit replaces it.
 #
 # The preset column of systemctl does not show what Arch enables. Arch does not
 # apply presets when pacman installs a package. Only the install script of a
@@ -39,7 +39,7 @@ tailscaled.service
 nix-daemon.socket
 # package docker; scripts/boot/RUNBOOK.md stage 3
 docker.socket
-# AUR package netbird; scripts/install/TOOLS-RUNBOOK.md stage 4b
+# AUR package netbird; it replaces the netbird.service of the manual install
 netbird@main.service
 # package snapper; scripts/snapper/RUNBOOK.md stage 4
 snapper-timeline.timer

@@ -70,6 +70,20 @@ scripts/install/packages.sh prune [--dry-run]
 
 To add a package, add its line to a list. To remove a package, delete its line, then run `prune`.
 
+## Tools outside pacman
+
+These tools have no package, or they update themselves. Update each one with its own command.
+
+| Tool | Where | Update command |
+|---|---|---|
+| pi | `~/.pi/agent/bin` | `pi update self` |
+| claude | `~/.local/share/claude/versions` | `claude update` |
+| llmctl | `~/.cargo/bin` (built from `~/playground/dockercompose/llmctl`) | `cargo install --path ~/playground/dockercompose/llmctl --locked --force` |
+| whiskers | `~/.cargo/bin` | `cargo install catppuccin-whiskers --locked --force` |
+| tmuxifier | `~/.tmuxifier` (git clone of jimeh/tmuxifier) | `git -C ~/.tmuxifier pull` |
+
+`~/.cargo/bin` stays on `PATH` for `llmctl` and `whiskers`, so `zsh/.zshenv` reads `~/.cargo/env`.
+
 ## Arch system
 
 Do these steps in order:
@@ -77,7 +91,7 @@ Do these steps in order:
 1. Do `scripts/install/BASE-INSTALL.md` for a new machine.
 2. Run `scripts/install/system.sh check`. It needs no root.
 3. Run `scripts/install/system.sh apply`. Use `--dry-run` first.
-4. Do `scripts/snapper/RUNBOOK.md`, then `scripts/boot/RUNBOOK.md`, then `scripts/install/TOOLS-RUNBOOK.md`.
+4. Do `scripts/snapper/RUNBOOK.md`, then `scripts/boot/RUNBOOK.md`.
 
 `apply` does these steps in order: the base install checks, the package check, the root files, `network.sh` and the units in `services.txt` and `user-services.txt`. The `snapper` root package installs only after `scripts/snapper/RUNBOOK.md` stages 2 and 3. Before `apply`, copy `campaign-dashboard.service` to `~/.config/systemd/user/`.
 
