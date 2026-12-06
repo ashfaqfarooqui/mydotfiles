@@ -11,12 +11,5 @@ if (( $+commands[zoxide] )); then
   }
 fi
 
-# --- Tmuxifier — lazy-loaded on first use ---
-tmuxifier() {
-  unfunction tmuxifier
-  eval "$(tmuxifier init -)"
-  tmuxifier "$@"
-}
-
 # --- Starship prompt (fast enough to load eagerly) ---
 (( $+commands[starship] )) && eval "$(starship init zsh)"

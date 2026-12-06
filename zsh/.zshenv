@@ -37,10 +37,6 @@ export GPG_TTY=$(tty)
 # --- PATH ---
 # typeset -U prevents duplicate entries across nested shells / re-sources
 typeset -U path
-path=(
-  $HOME/.tmuxifier/bin
-  $path
-)
 
 # --- Toolchain env files ---
 # The single place that loads these (there is no ~/.profile). The guard

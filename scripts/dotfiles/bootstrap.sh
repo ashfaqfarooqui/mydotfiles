@@ -163,8 +163,6 @@ make_folders() {
         "$HOME/.cache/zsh"
         "$HOME/.local/share/zsh/plugins"
         "$HOME/.local/share/zsh/completions"
-        "$HOME/.zsh/completions"
-        "$HOME/.zfunc"
     )
     for dir in "${dirs[@]}"; do
         [[ -d $dir ]] || run mkdir -p "$dir"

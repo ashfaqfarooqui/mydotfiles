@@ -83,10 +83,8 @@ These tools have no package, or they update themselves. Update each one with its
 | pi | `~/.pi/agent/bin` | `pi update self` |
 | claude | `~/.local/share/claude/versions` | `claude update` |
 | llmctl | `~/.cargo/bin` (built from `~/playground/dockercompose/llmctl`) | `cargo install --path ~/playground/dockercompose/llmctl --locked --force` |
-| whiskers | `~/.cargo/bin` | `cargo install catppuccin-whiskers --locked --force` |
-| tmuxifier | `~/.tmuxifier` (git clone of jimeh/tmuxifier) | `git -C ~/.tmuxifier pull` |
 
-`~/.cargo/bin` stays on `PATH` for `llmctl` and `whiskers`, so `zsh/.zshenv` reads `~/.cargo/env`.
+`~/.cargo/bin` stays on `PATH` for `llmctl`, so `zsh/.zshenv` reads `~/.cargo/env`.
 
 ## Arch system
 

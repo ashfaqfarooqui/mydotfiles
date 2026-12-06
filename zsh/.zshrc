@@ -21,7 +21,7 @@ HISTFILE="${XDG_STATE_HOME}/zsh/history"
 
 # --- Completions ---
 # XDG-compliant fpath entries
-fpath=(~/.zsh/completions ~/.zfunc "${XDG_DATA_HOME}/zsh/completions" $fpath)
+fpath=("${XDG_DATA_HOME}/zsh/completions" $fpath)
 
 # Single compinit call — dump cached to XDG cache dir
 autoload -Uz compinit
