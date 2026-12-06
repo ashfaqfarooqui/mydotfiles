@@ -43,7 +43,8 @@ hl.on("hyprland.start", function()
 	end
 
 	-- Applications (staggered to avoid startup thundering herd)
-	hl.exec_cmd("amazingmarvin --enable-wayland-ime")
+	-- 1.72.1 (Electron 36): GPU process segfaults on native Wayland, so run under XWayland
+	hl.exec_cmd("amazingmarvin --ozone-platform=x11")
 	hl.exec_cmd("sleep 2 && bitwarden-desktop &")
 	hl.exec_cmd("sleep 4 && nextcloud &")
 	hl.exec_cmd("sleep 5 && teams-for-linux &")
