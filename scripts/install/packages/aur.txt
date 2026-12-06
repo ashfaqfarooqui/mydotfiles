@@ -23,13 +23,17 @@ dnslookup-bin
 herdr-bin
 herdr-core-bin
 lazytailscale-bin
+netbird-bin
 
 # dev
+cargo-mutants
 claude-code
 feluda-bin
 mongodb-bin
 mongodb-compass-bin
 mongosh-bin
+nixd
+nixfmt
 visual-studio-code-bin
 
 # apps

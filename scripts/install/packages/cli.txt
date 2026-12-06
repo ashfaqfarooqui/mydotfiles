@@ -1,6 +1,7 @@
 # Terminal tools.
 
 # Tools the dotfiles use (DP-03 tool list)
+atuin
 bat
 bottom
 curl
@@ -39,6 +40,7 @@ tree
 vim
 w3m
 yq
+yt-dlp
 
 # Mail, spelling, money, music
 aerc

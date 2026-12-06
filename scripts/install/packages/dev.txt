@@ -5,14 +5,17 @@ cppcheck
 doxygen
 
 # Rust
+cargo-insta
 cargo-nextest
 cargo-tarpaulin
+rustup
 
 # Python
 pyright
 python-huggingface-hub
 python-pip
 ruff
+ty
 vulture
 
 # Other languages and libraries
@@ -54,6 +57,7 @@ texlive-latexrecommended
 zola
 
 # Project tools
+git-filter-repo
 gitleaks
 hyperfine
 just

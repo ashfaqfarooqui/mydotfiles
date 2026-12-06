@@ -52,6 +52,7 @@ xclip
 
 # Fonts
 noto-fonts
+noto-fonts-emoji
 otf-font-awesome
 otf-overpass-nerd
 ttf-fira-code
