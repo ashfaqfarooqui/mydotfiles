@@ -208,6 +208,7 @@
   "acMonitorTimeout": 600,
   "batteryMonitorTimeout": 600,
   "lockBeforeSuspend": true,
+  "enableFprint": true,
   "controlCenterWidgets": [
     {
       "id": "user",

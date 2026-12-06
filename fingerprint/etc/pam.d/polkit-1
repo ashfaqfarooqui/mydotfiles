@@ -1,0 +1,11 @@
+#%PAM-1.0
+# The file /usr/lib/pam.d/polkit-1 (package polkit) with one added line:
+# pam_fprintd asks for a fingerprint first. If it fails or times out, the
+# password prompt of system-auth follows.
+# scripts/install/fingerprint.sh enable installs this file.
+
+auth       sufficient   pam_fprintd.so
+auth       include      system-auth
+account    include      system-auth
+password   include      system-auth
+session    include      system-auth

@@ -57,6 +57,7 @@ xdg             desktop  no-folding
 zed             desktop
 
 # system
+fingerprint     system
 networkmanager  system
 pacman          system
 sddm            system

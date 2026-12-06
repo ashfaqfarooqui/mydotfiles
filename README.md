@@ -198,7 +198,31 @@ For Exchange/Office365 email setup, see [scripts/install/mail.sh](scripts/instal
 
 ## Fingerprint
 
-See [scripts/install/setup-fingerprint.sh](scripts/install/setup-fingerprint.sh).
+[scripts/install/fingerprint.sh](scripts/install/fingerprint.sh) sets up the fingerprint
+sensor. A fingerprint unlocks these:
+
+- the DMS lock screen (`"enableFprint": true` in `dms/.config/dms/settings.json`; DMS uses its
+  own PAM file)
+- `sudo` (one `pam_fprintd` line in `/etc/pam.d/sudo`)
+- polkit (the root package `fingerprint/`, installed as `/etc/pam.d/polkit-1`)
+
+The SDDM login asks for the password only. gnome-keyring holds the mail password and unlocks
+only from the login password. After a fingerprint login, the keyring stays locked and the mail
+tools cannot read the password. Do not add `pam_fprintd` to `system-auth`, `system-login` or
+`login`, because SDDM, `su` and the TTY login include them.
+
+If `/etc/pam.d/sudo.pacnew` exists, merge it first (`sudo pacdiff`). Keep a root shell open
+(`sudo -i`) while you change a PAM file. If the change is wrong, that shell can repair it.
+
+```sh
+scripts/install/fingerprint.sh check            # PASS, FAIL or WARN for each item; no root
+scripts/install/fingerprint.sh enable --dry-run # show the root steps; change nothing
+scripts/install/fingerprint.sh enable           # run the root steps with sudo
+scripts/install/fingerprint.sh enroll           # enroll right-index-finger, then verify it
+```
+
+`fingerprint.sh disable` removes the `pam_fprintd` lines and `/etc/pam.d/polkit-1`. It keeps the
+packages and the enrolled prints.
 
 ## Other notes
 
