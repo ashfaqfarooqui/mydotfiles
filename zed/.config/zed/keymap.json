@@ -27,6 +27,10 @@
   {
     "context": "Editor && vim_mode == normal",
     "bindings": {
+      // Space alone does nothing (default: move right, like l). With no
+      // single-key action, Zed waits for the next key without the 1 s timeout.
+      "space": null,
+
       // Files and buffers
       "space space": "file_finder::Toggle",
       "space f f": "file_finder::Toggle",
