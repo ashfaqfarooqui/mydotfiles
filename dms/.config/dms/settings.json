@@ -45,6 +45,7 @@
         "weather"
       ],
       "rightWidgets": [
+        "keyboard_layout_name",
         "systemTray",
         "clipboard",
         "cpuUsage",
@@ -326,5 +327,9 @@
       "h": 1,
       "small": true
     }
-  ]
+  ],
+  "currentThemeName": "purple",
+  "currentThemeCategory": "generic",
+  "muxType": "herdr",
+  "muxUseCustomCommand": false
 }
