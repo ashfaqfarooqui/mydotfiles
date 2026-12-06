@@ -2,6 +2,8 @@
 
 My personal dotfiles, managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
+Run `just --list` to see the commands of this repo. Read `scripts/README.md` for what each script does.
+
 ## Layers
 
 The repo has three layers. Each layer runs alone.
