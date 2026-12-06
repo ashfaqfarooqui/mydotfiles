@@ -43,7 +43,8 @@ path=(
 )
 
 # --- Toolchain env files ---
-# Guarded to avoid double-sourcing when .profile was already run by the DM
+# The single place that loads these (there is no ~/.profile). The guard
+# skips them in nested shells, which inherit PATH.
 [[ -z "$CARGO_ENV_LOADED" && -r "$HOME/.cargo/env" ]]     && . "$HOME/.cargo/env"     && export CARGO_ENV_LOADED=1
 [[ -z "$LOCAL_BIN_LOADED" && -r "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env" && export LOCAL_BIN_LOADED=1
 
