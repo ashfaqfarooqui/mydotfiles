@@ -14,6 +14,13 @@ for _, key in ipairs({
 	hl.unbind(key)
 end
 
+-- Numbered workspaces: conf/keybindings.lua focuses them on the current monitor.
+-- Without this, the DMS SUPER + <n> bind fires first and jumps to the workspace's monitor.
+for n = 1, 9 do
+	hl.unbind("SUPER + " .. n)
+	hl.unbind("SUPER + SHIFT + " .. n)
+end
+
 -- DMS features relocated onto SUPER + ALT so they don't shadow the binds above.
 hl.bind("SUPER + ALT + N", hl.dsp.exec_cmd("dms ipc call notifications toggle"))
 hl.bind("SUPER + ALT + SHIFT + N", hl.dsp.exec_cmd("dms ipc call notepad toggle"))
