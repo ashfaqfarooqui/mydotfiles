@@ -44,7 +44,8 @@ hl.on("hyprland.start", function()
 
 	-- Applications (staggered to avoid startup thundering herd)
 	-- 1.72.1 (Electron 36): GPU process segfaults on native Wayland, so run under XWayland
-	hl.exec_cmd("amazingmarvin --ozone-platform=x11")
+	-- XWayland has one scale for all monitors; 1 matches DP-9 (eDP-1 is 1.6, so text is smaller there)
+	hl.exec_cmd("amazingmarvin --ozone-platform=x11 --force-device-scale-factor=1")
 	hl.exec_cmd("sleep 2 && bitwarden-desktop &")
 	hl.exec_cmd("sleep 4 && nextcloud &")
 	hl.exec_cmd("sleep 5 && teams-for-linux &")
