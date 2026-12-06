@@ -89,7 +89,7 @@ These tools have no package, or they update themselves. Update each one with its
 Do these steps in order:
 
 1. Do `scripts/install/BASE-INSTALL.md` for a new machine.
-2. Run `scripts/install/system.sh check`. It needs no root.
+2. Run `scripts/install/system.sh check`. It needs no root. It runs `scripts/install/check-base.sh`, the checks of the base install.
 3. Run `scripts/install/system.sh apply`. Use `--dry-run` first.
 4. Do `scripts/snapper/RUNBOOK.md`, then `scripts/boot/RUNBOOK.md`.
 

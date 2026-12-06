@@ -5,8 +5,9 @@ The root packages of this repository (`snapper/`, `systemd/` and the others with
 folder) and the runbooks need the base install below. Do the base install so that each item is
 true.
 
-`scripts/install/system.sh check` runs each check of this list and prints `PASS` or `FAIL`.
-You do not need root for a check. `system.sh apply` stops on the first `FAIL`.
+`scripts/install/check-base.sh` runs each check of this list and prints `PASS` or `FAIL`.
+You do not need root for a check. `system.sh check` and `system.sh apply` run it too, and
+`system.sh apply` stops on a `FAIL`.
 
 Why this list exists: the root packages assume one base install. If an item is not true, the
 last column tells what breaks.
