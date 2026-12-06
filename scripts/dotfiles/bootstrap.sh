@@ -32,10 +32,17 @@ dry_run=0
 packages=()
 declare -A pkg_tag=() pkg_flags=()
 
+# Print the header comment of this script (line 2 to the first line that is not a comment).
+help() {
+    sed -n '2,/^[^#]/{/^#/s/^# \{0,1\}//p}' "${BASH_SOURCE[0]}"
+}
+
 usage() {
-    echo "usage: ${0##*/} check | ${0##*/} [--desktop] [--dry-run] [--no-chsh]" >&2
+    help >&2
     exit 2
 }
+
+case ${1:-} in -h | --help) help; exit 0 ;; esac
 
 warn() { echo "warning: $*" >&2; }
 die() { echo "error: $*" >&2; exit 1; }

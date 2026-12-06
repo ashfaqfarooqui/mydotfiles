@@ -23,10 +23,17 @@ base_commands=(
     find tput stat wc
 )
 
+# Print the header comment of this script (line 2 to the first line that is not a comment).
+help() {
+    sed -n '2,/^[^#]/{/^#/s/^# \{0,1\}//p}' "${BASH_SOURCE[0]}"
+}
+
 usage() {
-    echo "usage: ${0##*/} [--full] [--repo-at RELATIVE_PATH]" >&2
+    help >&2
     exit 2
 }
+
+case ${1:-} in -h | --help) help; exit 0 ;; esac
 
 full=0
 repo_at=mydotfiles

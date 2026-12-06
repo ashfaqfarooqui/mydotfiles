@@ -11,9 +11,25 @@
 # root-owned copies in /etc, not as links into the home folder. Root reads these
 # files, so a user process must not be able to change them.
 #
-# Run as your user. The script asks for sudo.
-
+# Root: yes. Run as your user. The script calls sudo for each root step.
+#
+# Usage:
+#   network.sh            set up the network stack (changes the system)
+#   network.sh -h|--help  print this text
 set -euo pipefail
+
+# Print the header comment of this script (line 2 to the first line that is not a comment).
+help() {
+    sed -n '2,/^[^#]/{/^#/s/^# \{0,1\}//p}' "${BASH_SOURCE[0]}"
+}
+
+usage() {
+    help >&2
+    exit 2
+}
+
+case ${1:-} in -h | --help) help; exit 0 ;; esac
+(($# == 0)) || usage
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 

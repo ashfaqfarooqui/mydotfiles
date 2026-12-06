@@ -26,10 +26,17 @@ check_base=$here/check-base.sh
 # Packages that own files of the root package snapper. Its files go in after them.
 snapper_owners=(snapper snap-pac grub-btrfs)
 
+# Print the header comment of this script (line 2 to the first line that is not a comment).
+help() {
+    sed -n '2,/^[^#]/{/^#/s/^# \{0,1\}//p}' "${BASH_SOURCE[0]}"
+}
+
 usage() {
-    echo "usage: ${0##*/} check | apply [--dry-run]" >&2
+    help >&2
     exit 2
 }
+
+case ${1:-} in -h | --help) help; exit 0 ;; esac
 
 # Print the names in list files: drop comments, blanks and empty lines.
 names_in() {
