@@ -13,6 +13,10 @@
 #   packages.sh install [--dry-run] [GROUP...]   no GROUP: all groups
 #   packages.sh drift                            exit 1 if the lists and the system differ
 #   packages.sh prune [--dry-run]                remove explicit packages that no list names
+#   packages.sh adopt [--dry-run] [GROUP NAME...]
+#       add unlisted explicit packages to a list. No NAME: ask for the group
+#       of each one. A repo package goes at the end of GROUP.txt. An AUR
+#       package goes in aur.txt, at the end of the '# GROUP' block.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -166,6 +170,93 @@ cmd_prune() {
     run sudo pacman -Rns "${picked[@]}"
 }
 
+# Add one name to the list of a group. AUR packages go in the '# GROUP'
+# block of aur.txt (made at the end if missing); repo packages go at the end
+# of GROUP.txt.
+add_to_list() {
+    local name=$1 group=$2 file
+    if pacman -Qqm "$name" >/dev/null 2>&1; then
+        file=$packages_dir/aur.txt
+    else
+        file=$packages_dir/$group.txt
+    fi
+    [[ -f $file ]] || { echo "missing list: $file" >&2; exit 1; }
+    if [[ $file == */aur.txt ]]; then
+        echo "+ add $name to aur.txt (# $group)"
+    else
+        echo "+ add $name to ${file##*/}"
+    fi
+    ((dry_run)) && return 0
+    # A file that does not end in a newline would join the new name to its last line.
+    [[ -z $(tail -c1 "$file") ]] || echo >>"$file"
+    if [[ $file == */aur.txt ]]; then
+        local tmp
+        tmp=$(mktemp)
+        awk -v name="$name" -v header="# $group" '
+            $0 == header { inblock = 1; found = 1 }
+            inblock && /^[[:space:]]*$/ { print name; inblock = 0; done = 1 }
+            { print }
+            END {
+                if (inblock) print name
+                else if (!found) { print ""; print header; print name }
+            }
+        ' "$file" >"$tmp"
+        cat "$tmp" >"$file"
+        rm -f "$tmp"
+    else
+        echo "$name" >>"$file"
+    fi
+}
+
+cmd_adopt() {
+    local -a args=() unlisted=()
+    local group name
+    while (($#)); do
+        case $1 in
+            --dry-run) dry_run=1 ;;
+            -*) usage ;;
+            *) args+=("$1") ;;
+        esac
+        shift
+    done
+    mapfile -t unlisted < <(unlisted_names)
+
+    if ((${#args[@]})); then
+        ((${#args[@]} >= 2)) || usage
+        group=${args[0]}
+        case " ${repo_groups[*]} " in
+            *" $group "*) ;;
+            *) echo "unknown group: $group (use one of: ${repo_groups[*]})" >&2; exit 2 ;;
+        esac
+        for name in "${args[@]:1}"; do
+            case " ${unlisted[*]} " in
+                *" $name "*) ;;
+                *) echo "not an unlisted explicit package: $name" >&2; exit 1 ;;
+            esac
+        done
+        for name in "${args[@]:1}"; do
+            add_to_list "$name" "$group"
+        done
+        return 0
+    fi
+
+    if ((${#unlisted[@]} == 0)); then
+        echo "every explicit package is in a list"
+        return 0
+    fi
+    echo "groups: ${repo_groups[*]} (empty answer skips the package)"
+    for name in "${unlisted[@]}"; do
+        while true; do
+            read -rp "$name: " group </dev/tty
+            [[ -z $group ]] && break
+            case " ${repo_groups[*]} " in
+                *" $group "*) add_to_list "$name" "$group"; break ;;
+                *) echo "unknown group: $group" >&2 ;;
+            esac
+        done
+    done
+}
+
 command -v pacman >/dev/null || { echo "${0##*/}: pacman not found; this script is for Arch Linux only" >&2; exit 1; }
 [[ -d $packages_dir ]] || { echo "${0##*/}: no list folder $packages_dir" >&2; exit 1; }
 
@@ -177,5 +268,6 @@ case $mode in
     install) cmd_install "$@" ;;
     drift) cmd_drift "$@" ;;
     prune) cmd_prune "$@" ;;
+    adopt) cmd_adopt "$@" ;;
     *) usage ;;
 esac

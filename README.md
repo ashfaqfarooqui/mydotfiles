@@ -64,13 +64,15 @@ The lists in `scripts/install/packages/` come from the packages of the laptop. E
 scripts/install/packages.sh install [--dry-run] [group...]
 scripts/install/packages.sh drift
 scripts/install/packages.sh prune [--dry-run]
+scripts/install/packages.sh adopt [--dry-run] [group name...]
 ```
 
 - `install` installs the groups. It builds `yay` from the AUR if `yay` is missing.
 - `drift` compares the lists with `pacman -Qqe`. Exit 0 means that they match.
 - `prune` removes the packages that no list names.
+- `adopt` adds the packages that no list names to a list. With no names, it asks for the group of each package. A repo package goes at the end of `<group>.txt`. An AUR package goes in `aur.txt`, in the `# <group>` block.
 
-To add a package, add its line to a list. To remove a package, delete its line, then run `prune`.
+To add a package, add its line to a list, or install it and run `adopt`. To remove a package, delete its line, then run `prune`.
 
 ## Tools outside pacman
 

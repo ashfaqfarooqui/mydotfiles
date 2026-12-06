@@ -22,6 +22,10 @@ bootstrap *args:
 drift:
     scripts/install/packages.sh drift
 
+# Add unlisted packages to the lists (no args: ask for each; for example: just adopt cli procs)
+adopt *args:
+    scripts/install/packages.sh adopt {{args}}
+
 # Install package groups (no group: all groups; for example: just install cli dev)
 install *groups:
     scripts/install/packages.sh install {{groups}}

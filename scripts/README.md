@@ -10,7 +10,7 @@ Each script answers `--help`. To list the commands with `just`, run `just --list
 | `install/fingerprint.sh` | `check` shows the fingerprint state. `enable` and `disable` change sudo and polkit. `enroll` records a finger. | `check`: no. `enable`, `disable`: asks for `sudo` | yes | `fingerprint-check`, `fingerprint-enable` |
 | `install/mail.sh` | Makes the mail folders and stores the mailbox.org password in the keyring. | no | yes, but it asks for the password again | none |
 | `install/network.sh` | Makes NetworkManager with iwd the only network stack. | asks for `sudo` | yes | none (`system-apply` runs it) |
-| `install/packages.sh` | `install` installs the package lists. `drift` shows the difference from this machine. `prune` removes unlisted packages. | `drift`: no. `install`, `prune`: asks for `sudo` | yes | `drift`, `install` |
+| `install/packages.sh` | `install` installs the package lists. `drift` shows the difference from this machine. `prune` removes unlisted packages. `adopt` adds unlisted packages to the lists. | `drift`, `adopt`: no. `install`, `prune`: asks for `sudo` | yes | `drift`, `install`, `adopt` |
 | `install/root-config.sh` | `check` compares the root packages with `/etc`. `install` copies them to `/etc`. | `check`: no. `install`: must run as root | yes | none (`system-apply` runs it) |
 | `install/system.sh` | `check` shows the state of the system setup. `apply` sets it up in a fixed order. | `check`: no. `apply`: asks for `sudo` | yes | `system-check`, `system-apply-dry`, `system-apply` |
 | `snapper/check.sh` | Prints the state of the snapper migration. | no | yes | `snapper-check` |
