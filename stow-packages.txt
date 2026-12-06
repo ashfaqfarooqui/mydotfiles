@@ -30,6 +30,7 @@ lazygit         cli
 mbsync          cli
 nix             cli      no-folding
 nvim            cli
+nvim-next       cli
 opencode        cli      no-folding
 sshs            cli      no-folding,crypt
 starship        cli

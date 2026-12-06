@@ -16,6 +16,7 @@ if (( $+commands[nvim] )); then
   alias vi='nvim'
   alias nvim-kickstart='NVIM_APPNAME="nvim-kickstart" nvim'
   alias nvim-personal='NVIM_APPNAME="nvim-personal" nvim'
+  alias nvim-next='NVIM_APPNAME="nvim-next" nvim'
 fi
 alias e='emacsclient -c -a emacs'
 alias et='emacsclient -t'
