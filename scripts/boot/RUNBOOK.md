@@ -3,6 +3,14 @@
 You run this runbook by hand, as root where a command has `sudo`. Do the stages in order. Do not
 go to the next stage until the **Check** of the stage passes.
 
+**Status on this host (2026-12-24):**
+
+- Stage 1 (GRUB) is not applied: `grep -nE '^GRUB_TIMEOUT=' /etc/default/grub` shows `GRUB_TIMEOUT=5`.
+- Stage 2 (wait-online) is not applied: `systemctl is-enabled NetworkManager-wait-online.service` shows `enabled`.
+- Stage 3 (docker) is not applied: `systemctl is-enabled docker.service docker.socket` shows `enabled` and `disabled`.
+- Stage 4 (ESP) is not checked.
+- Stage 5 (after) is not run.
+
 Goal: reduce the boot time that comes from three things (measured with `systemd-analyze` and
 `journalctl -b -p warning` on 2026-12-04):
 
@@ -97,6 +105,9 @@ On 2026-12-04 the list had two units:
 
 - `docker.service` (it has `Wants=network-online.target` and `After=network-online.target`).
 - `archlinux-keyring-wkd-sync.service` (a timer job; it does not run at boot).
+
+On 2026-12-24 the list also had `netbird@main.service`. Check it before you disable the service:
+`systemctl cat netbird@main.service` shows `Wants=network-online.target` and `After=network-online.target`.
 
 What to look for before you disable:
 
