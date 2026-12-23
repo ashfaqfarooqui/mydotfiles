@@ -67,6 +67,8 @@ snapper         system
 systemd         system
 
 # none
+.agents         none
+.claude         none
 .git-crypt      none
 scripts         none
 Wallpapers      none
