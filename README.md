@@ -180,6 +180,25 @@ The tag comes from `stow-packages.txt`.
 
 Apps write into the folders of some packages. The manifest gives these packages the flag `no-folding`, and `bootstrap.sh` sets it.
 
+## Agent skills
+
+Each global skill has one copy, in `agents/.agents/skills/<name>/`. Claude Code and opencode both read this copy.
+
+- Stow puts the package `agents` into `~/.agents/skills/`. opencode reads that folder ([opencode skills](https://opencode.ai/docs/skills/)).
+- `claude/.claude/skills/<name>` is a relative link to `../../../agents/.agents/skills/<name>`. Claude Code reads `~/.claude/skills/` and follows links ([Claude Code skills](https://code.claude.com/docs/en/skills)).
+- opencode also reads `~/.claude/skills/`. It loads each skill name one time, so the two paths do not give two copies.
+- `git-crypt` encrypts all files in `agents/`, as it does in `claude/`.
+- `opencode/.config/opencode/skills/` holds no skills. Do not put skills there.
+
+To add a global skill:
+
+1. Make the folder `agents/.agents/skills/<name>/` with a `SKILL.md`.
+2. In `claude/.claude/skills/`, run `ln -s ../../../agents/.agents/skills/<name> <name>`.
+3. Run `git add agents/.agents/skills/<name> claude/.claude/skills/<name>`.
+4. Run `scripts/dotfiles/bootstrap.sh` to restow `agents` and `claude`.
+
+A skill for one repo goes in `<repo>/.agents/skills/<name>/`, with the link `<repo>/.claude/skills/<name>` → `../../.agents/skills/<name>`.
+
 ## Lines that stay machine-specific
 
 These lines hold an absolute path. The tool that reads each one does not expand `~` or `$HOME`.
