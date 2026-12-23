@@ -53,3 +53,7 @@ fingerprint-enable:
 # Print the state of the snapper migration, no root
 snapper-check:
     scripts/snapper/check.sh
+
+# Copy the vendored skills from upstream and print the changes; it does not commit
+skills-update:
+    scripts/skills/update-vendored.sh

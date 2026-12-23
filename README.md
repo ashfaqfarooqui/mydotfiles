@@ -198,6 +198,8 @@ To add a global skill:
 3. Run `git add agents/.agents/skills/<name> claude/.claude/skills/<name>`.
 4. Run `scripts/dotfiles/bootstrap.sh` to restow `agents` and `claude`.
 
+Some skills come from upstream projects (Readwise, Herdr, Obsidian). `scripts/skills/vendored-skills.txt` lists them. To update them, run `just skills-update`, review the changes that it prints, then commit them by hand.
+
 A skill for one repo goes in `<repo>/.agents/skills/<name>/`, with the link `<repo>/.claude/skills/<name>` → `../../.agents/skills/<name>`.
 
 ## Lines that stay machine-specific

@@ -1,0 +1,33 @@
+# Skills that come from upstream projects. update-vendored.sh in this folder
+# (`just skills-update`) copies each one into agents/.agents/skills/<name>/.
+#
+# Format: <name> <source kind> <source arg>
+#   git    <repo URL>#<folder of the skill in the repo>
+#   herdr  --skill   (the output of `herdr --skill` becomes SKILL.md)
+#
+# Do not edit a vendored skill in place. The next update writes over the edit.
+
+# Readwise: the source of `readwise skills` (Readwise CLI)
+book-review        git    https://github.com/readwiseio/readwise-skills#skills/book-review
+build-persona      git    https://github.com/readwiseio/readwise-skills#skills/build-persona
+feed-catchup       git    https://github.com/readwiseio/readwise-skills#skills/feed-catchup
+highlight-graph    git    https://github.com/readwiseio/readwise-skills#skills/highlight-graph
+now-reading-page   git    https://github.com/readwiseio/readwise-skills#skills/now-reading-page
+quiz               git    https://github.com/readwiseio/readwise-skills#skills/quiz
+reader-recap       git    https://github.com/readwiseio/readwise-skills#skills/reader-recap
+readwise-cli       git    https://github.com/readwiseio/readwise-skills#skills/readwise-cli
+readwise-mcp       git    https://github.com/readwiseio/readwise-skills#skills/readwise-mcp
+surprise-me        git    https://github.com/readwiseio/readwise-skills#skills/surprise-me
+triage             git    https://github.com/readwiseio/readwise-skills#skills/triage
+
+# Herdr: the skill file of the installed herdr binary
+herdr              herdr  --skill
+
+# Obsidian (the Claude Code plugin `obsidian` has the same skills)
+defuddle           git    https://github.com/obsidianmd/obsidian-skills#plugins/obsidian/skills/defuddle
+json-canvas        git    https://github.com/obsidianmd/obsidian-skills#plugins/obsidian/skills/json-canvas
+knap               git    https://github.com/obsidianmd/obsidian-skills#plugins/obsidian/skills/knap
+obsidian-bases     git    https://github.com/obsidianmd/obsidian-skills#plugins/obsidian/skills/obsidian-bases
+obsidian-cli       git    https://github.com/obsidianmd/obsidian-skills#plugins/obsidian/skills/obsidian-cli
+obsidian-headless  git    https://github.com/obsidianmd/obsidian-skills#plugins/obsidian/skills/obsidian-headless
+obsidian-markdown  git    https://github.com/obsidianmd/obsidian-skills#plugins/obsidian/skills/obsidian-markdown

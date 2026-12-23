@@ -14,6 +14,7 @@ Each script answers `--help`. To list the commands with `just`, run `just --list
 | `install/root-config.sh` | `check` compares the root packages with `/etc`. `install` copies them to `/etc`. | `check`: no. `install`: must run as root | yes | none (`system-apply` runs it) |
 | `install/system.sh` | `check` shows the state of the system setup. `apply` sets it up in a fixed order. | `check`: no. `apply`: asks for `sudo` | yes | `system-check`, `system-apply-dry`, `system-apply` |
 | `snapper/check.sh` | Prints the state of the snapper migration. | no | yes | `snapper-check` |
+| `skills/update-vendored.sh` | Copies each upstream skill in `skills/vendored-skills.txt` into `agents/.agents/skills/`, then prints the changes. It does not commit. | no | yes | `skills-update` |
 
 ## Runbooks
 
