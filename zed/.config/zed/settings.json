@@ -4,6 +4,9 @@
   // Hide values in .env and similar files (safe for screen sharing)
   "redact_private_values": true,
   "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    },
     "opencode": {
       "default_config_options": {
         "mode": "build",

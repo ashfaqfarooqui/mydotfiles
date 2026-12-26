@@ -44,7 +44,22 @@ device = "default"
 sample_rate = 16000
 
 # Maximum recording duration in seconds (safety limit)
-max_duration_secs = 60
+max_duration_secs = 600
+keep_failed_recordings = true
+pause_media = false
+duck_media = false
+duck_media_volume_percent = 34
+duck_media_fade_ms = 150
+
+[audio.dead_input]
+enabled = true
+window_ms = 5000
+threshold_dbfs = -100.0
+
+[audio.feedback]
+enabled = false
+theme = "default"
+volume = 0.7
 
 # Pause MPRIS media players (Spotify, Firefox, etc.) when recording starts,
 # resume them when recording stops. Requires playerctl.
