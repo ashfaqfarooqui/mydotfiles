@@ -13,6 +13,18 @@
           "limit": { "context": 65024, "output": 8192 }
         }
       }
+    },
+    "synergies": {
+      "name": "Synergies",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://192.168.110.54:8082/v1" },
+      "models": {
+        "qwen3.8-27b": {
+          "name": "Synergies (Qwen3.8 27B)",
+          "modelID": "qwen3.8-27b",
+          "limit": { "context": 262144, "output": 32768 }
+        }
+      }
     }
   },
   "compaction": {
