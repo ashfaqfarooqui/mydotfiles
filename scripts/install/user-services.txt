@@ -24,8 +24,10 @@
 cliphist.service
 # AUR package voxtype-bin. A copy in ~/.config/systemd/user/ overrides the packaged file.
 voxtype.service
-# this repository: package claude-archive (stow), claude-archive/.config/systemd/user/
-claude-archive.timer
+# not from a package and not from this repository: `bash scripts/install.sh --units` in
+# ~/playground/claude-dashboard copies contrib/systemd/campaign-archive.{service,timer}
+# to ~/.config/systemd/user/. Copy them there before system.sh apply.
+campaign-archive.timer
 # not from a package and not from this repository: a copy of
 # ~/playground/claude-dashboard/contrib/campaign-dashboard.service in
 # ~/.config/systemd/user/. Copy it there before system.sh apply.

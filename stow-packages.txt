@@ -20,7 +20,6 @@ atuin           cli
 bat             cli
 btop            cli
 claude          cli      no-folding,crypt
-claude-archive  cli      no-folding
 direnv          cli      no-folding
 doom            cli
 fastfetch       cli
