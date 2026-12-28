@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Print the state of the snapper migration (scripts/snapper/RUNBOOK.md).
+# Print the state of the snapper setup in detail (scripts/snapper/RUNBOOK.md).
+# setup.sh check gives PASS or FAIL for each step; this script shows the values.
 #
 # Read-only. Runs as the normal user, without sudo. A missing package, unit or
 # folder is a state to report, not an error: the script always runs to the end.
 #
-# Usage: scripts/snapper/check.sh
+# Usage: scripts/snapper/status.sh
 set -uo pipefail
 
 # Print the header comment of this script (line 2 to the first line that is not a comment).
@@ -71,10 +72,10 @@ else
 fi
 
 section "packages"
-for pkg in snapper snap-pac grub-btrfs inotify-tools rsync timeshift cronie; do
+for pkg in snapper snap-pac grub-btrfs inotify-tools rsync; do
     package_state "$pkg"
 done
-# pacman -Rs timeshift removes rsync if rsync is only a dependency (stage 6).
+# The /.bootbackup hooks need rsync. It must not be only a dependency.
 if reason=$(LC_ALL=C pacman -Qi rsync 2>/dev/null | sed -n 's/^Install Reason *: //p'); then
     printf 'rsync install reason: %s\n' "${reason:-unknown}"
 fi
@@ -90,7 +91,7 @@ fi
 
 section "units"
 for unit in snapper-timeline.timer snapper-cleanup.timer grub-btrfsd.service \
-    cronie.service docker.service docker.socket; do
+    docker.service docker.socket; do
     enabled=$(systemctl is-enabled "$unit" 2>/dev/null) || true
     active=$(systemctl is-active "$unit" 2>/dev/null) || true
     printf '%-24s enabled=%-10s active=%s\n' "$unit" "${enabled:-unknown}" "${active:-unknown}"
@@ -119,7 +120,7 @@ if [[ -f $dropin ]]; then
 else
     echo "no drop-in $dropin"
 fi
-if lsinitcpio /boot/initramfs-linux.img 2>/dev/null | grep -qx 'hooks/grub-btrfs-overlayfs'; then
+if grep -qx 'hooks/grub-btrfs-overlayfs' <<<"$(lsinitcpio /boot/initramfs-linux.img 2>/dev/null)"; then
     echo "initramfs-linux.img has the grub-btrfs-overlayfs hook: yes"
 else
     echo "initramfs-linux.img has the grub-btrfs-overlayfs hook: no"
@@ -136,12 +137,3 @@ if [[ -r $cfg ]]; then
 else
     echo "no $cfg"
 fi
-
-section "leftovers"
-for path in /etc/timeshift /etc/cron.d/timeshift-hourly /var/lib/docker.old; do
-    if [[ -e $path ]]; then
-        printf '%-28s exists\n' "$path"
-    else
-        printf '%-28s absent\n' "$path"
-    fi
-done

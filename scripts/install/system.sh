@@ -10,11 +10,12 @@
 #   4. sudo root-config.sh install, for each root package (folder with etc/)
 #   5. network.sh (it installs the root package networkmanager)
 #   6. enable the units of services.txt (system) and user-services.txt (user)
-# The snapper config and the first snapshot are not here: see
-# scripts/snapper/RUNBOOK.md.
+# The snapper config and the first snapshot are not here: run
+# scripts/snapper/setup.sh apply after this script (scripts/snapper/RUNBOOK.md).
 #
 # Usage:
-#   system.sh check              check-base.sh, root-config.sh check, unit states
+#   system.sh check              check-base.sh, root-config.sh check, unit states,
+#                                snapper/setup.sh check
 #                                (no root; exit 1 on FAIL or on a unit that is not enabled)
 #   system.sh apply [--dry-run]  set up the system; --dry-run prints the commands only
 set -euo pipefail
@@ -25,6 +26,7 @@ root_config=$here/root-config.sh
 check_base=$here/check-base.sh
 # Packages that own files of the root package snapper. Its files go in after them.
 snapper_owners=(snapper snap-pac grub-btrfs)
+snapper_setup=$repo/scripts/snapper/setup.sh
 
 # Print the header comment of this script (line 2 to the first line that is not a comment).
 help() {
@@ -64,15 +66,14 @@ cmd_check() {
     echo "== base install (BASE-INSTALL.md)"
     "$check_base" || status=1
     echo "INFO  swap: $(swapon --show=NAME --noheadings | paste -sd ' ' || true)"
-    if ! command -v snapper >/dev/null; then
-        echo "INFO  snapper is not installed: scripts/snapper/RUNBOOK.md did not run"
-    fi
     echo "== root-config.sh check"
     "$root_config" check || true
     echo "== system units (services.txt)"
     check_units system "$here/services.txt" || status=1
     echo "== user units (user-services.txt)"
     check_units user "$here/user-services.txt" || status=1
+    echo "== snapper (scripts/snapper/setup.sh check)"
+    "$snapper_setup" check || status=1
     return "$status"
 }
 
@@ -131,8 +132,7 @@ cmd_apply() {
         echo "+ pacman -T ${snapper_owners[*]} && test -f /etc/snapper/configs/root   # if this fails, skip snapper"
         echo "+ grep -E '^HOOKS=' /etc/mkinitcpio.conf   # stop if HOOKS has no encrypt"
     elif ! snapper_ready; then
-        echo "skip snapper: install ${snapper_owners[*]} and run snapper create-config first" \
-            "(scripts/snapper/RUNBOOK.md stages 2 and 3)"
+        echo "skip snapper: no snapper config yet; scripts/snapper/setup.sh apply installs it"
         with_snapper=0
     elif ! "$check_base" B1 >/dev/null; then
         # The drop-in in snapper/ sets the full HOOKS line with encrypt. On a systemd
@@ -177,7 +177,7 @@ cmd_apply() {
         echo "not enabled, no unit file (install the package or the file first):"
         printf '  %s\n' "${skipped[@]}"
     fi
-    echo "Next: snapper config, first snapshot, timers: scripts/snapper/RUNBOOK.md"
+    echo "Next: snapper config, first snapshot, timers: just snapper-setup (scripts/snapper/RUNBOOK.md)"
     echo "Then: scripts/install/system.sh check"
 }
 

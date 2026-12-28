@@ -50,9 +50,21 @@ fingerprint-check:
 fingerprint-enable:
     scripts/install/fingerprint.sh enable
 
-# Print the state of the snapper migration, no root
+# Check the snapper setup, PASS or FAIL for each step, no root
 snapper-check:
-    scripts/snapper/check.sh
+    scripts/snapper/setup.sh check
+
+# Print the commands of snapper-setup and change nothing
+snapper-setup-dry:
+    scripts/snapper/setup.sh apply --dry-run
+
+# Set up snapper on / after system-apply (root steps run with sudo)
+snapper-setup:
+    scripts/snapper/setup.sh apply
+
+# Print the snapper state in detail: mounts, free space, snapshots, units, /.bootbackup
+snapper-status:
+    scripts/snapper/status.sh
 
 # Copy the vendored skills from upstream and print the changes; it does not commit
 skills-update:

@@ -53,10 +53,11 @@ check_grub_esp() {
     [[ -f /boot/grub/grub.cfg ]] || { echo "no /boot/grub/grub.cfg"; return 1; }
 }
 
-# B3: btrfs subvolumes @ @home @log @pkg on their mount points.
+# B3: btrfs subvolumes @ @home @log @pkg @snapshots @docker on their mount points.
 check_btrfs_subvolumes() {
     local pair path want got status=0
-    for pair in /:/@ /home:/@home /var/log:/@log /var/cache/pacman/pkg:/@pkg; do
+    for pair in /:/@ /home:/@home /var/log:/@log /var/cache/pacman/pkg:/@pkg \
+        /.snapshots:/@snapshots /var/lib/docker:/@docker; do
         path=${pair%%:*}
         want="btrfs ${pair#*:}"
         got=$(findmnt -no FSTYPE,FSROOT "$path" | tr -s ' ' || true)
@@ -105,7 +106,7 @@ check_base() {
 base_checks=(
     "B1 encrypt_hook busybox initramfs with the encrypt hook"
     "B2 grub_esp GRUB, ESP on /boot"
-    "B3 btrfs_subvolumes btrfs subvolumes @ @home @log @pkg"
+    "B3 btrfs_subvolumes btrfs subvolumes @ @home @log @pkg @snapshots @docker"
     "B4 snapper_user user name in ALLOW_USERS of the snapper config"
     "B5 zram_generator zram-generator installed"
 )

@@ -41,9 +41,9 @@ nix-daemon.socket
 docker.socket
 # AUR package netbird-bin; it replaces the netbird.service of the manual install
 netbird@main.service
-# package snapper; scripts/snapper/RUNBOOK.md stage 4
+# package snapper; scripts/snapper/setup.sh S10
 snapper-timeline.timer
-# package snapper; scripts/snapper/RUNBOOK.md stage 4
+# package snapper; scripts/snapper/setup.sh S10
 snapper-cleanup.timer
-# package grub-btrfs; scripts/snapper/RUNBOOK.md stage 4
+# package grub-btrfs; scripts/snapper/setup.sh S10
 grub-btrfsd.service

@@ -37,8 +37,13 @@ power-profiles-daemon
 smartmontools
 zram-generator
 
-# Snapshots. scripts/snapper/RUNBOOK.md replaces timeshift with snapper.
-timeshift
+# Snapshots of / with snapper. scripts/snapper/setup.sh sets them up.
+# rsync: the /.bootbackup pacman hooks of the root package snapper need it.
+snapper
+snap-pac
+grub-btrfs
+inotify-tools
+rsync
 
 # Display manager
 sddm

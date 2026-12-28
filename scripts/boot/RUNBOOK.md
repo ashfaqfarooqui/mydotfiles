@@ -23,7 +23,7 @@ The LUKS password time is in the kernel + initrd stage. This runbook does not ch
 
 Versions checked on 2026-12-04: grub 2:2.16-1, docker 1:29.10.1-1, systemd 262.2-1.
 
-Run stage 3 only after you finish stage 1 of `scripts/snapper/RUNBOOK.md` (the `@docker` subvolume).
+Run stage 3 only after `/var/lib/docker` is the subvolume `@docker` (B3 of `scripts/install/BASE-INSTALL.md`).
 That stage stops and starts docker with its current setup. Stages 1, 2, 4 and 5 can run at any time.
 
 ## Stage 0. Baseline

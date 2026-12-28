@@ -13,12 +13,14 @@ Each script answers `--help`. To list the commands with `just`, run `just --list
 | `install/packages.sh` | `install` installs the package lists. `drift` shows the difference from this machine. `prune` removes unlisted packages. `adopt` adds unlisted packages to the lists. | `drift`, `adopt`: no. `install`, `prune`: asks for `sudo` | yes | `drift`, `install`, `adopt` |
 | `install/root-config.sh` | `check` compares the root packages with `/etc`. `install` copies them to `/etc`. | `check`: no. `install`: must run as root | yes | none (`system-apply` runs it) |
 | `install/system.sh` | `check` shows the state of the system setup. `apply` sets it up in a fixed order. | `check`: no. `apply`: asks for `sudo` | yes | `system-check`, `system-apply-dry`, `system-apply` |
-| `snapper/check.sh` | Prints the state of the snapper migration. | no | yes | `snapper-check` |
+| `snapper/setup.sh` | `check` shows PASS or FAIL for each snapper step. `apply` sets up snapper on `/`: config, repo files, initramfs, GRUB, timers, first snapshot. | `check`: no. `apply`: asks for `sudo` | yes | `snapper-check`, `snapper-setup-dry`, `snapper-setup` |
+| `snapper/status.sh` | Prints the snapper state in detail: mounts, free space, snapshots, units, `/.bootbackup`. | no | yes | `snapper-status` |
 | `skills/update-vendored.sh` | Copies each upstream skill in `skills/vendored-skills.txt` into `agents/.agents/skills/`, then prints the changes. It does not commit. | no | yes | `skills-update` |
 
 ## Runbooks
 
 The runbooks are manual on purpose. Do each stage by hand, in order.
 
-- `snapper/RUNBOOK.md`: run it once, after `system.sh apply`. It moves the backups from Timeshift to snapper.
-- `boot/RUNBOOK.md`: run it after the snapper runbook. It cuts the GRUB wait, the network wait and the docker start.
+- `snapper/RUNBOOK.md`: the snapper setup on a fresh install. `setup.sh apply` does most of it, after `system.sh apply`. You do the boot test by hand.
+- `snapper/RESTORE.md`: restore `/` from a snapshot, from a live USB. Read it before you need it.
+- `boot/RUNBOOK.md`: run it after the snapper setup. It cuts the GRUB wait, the network wait and the docker start.

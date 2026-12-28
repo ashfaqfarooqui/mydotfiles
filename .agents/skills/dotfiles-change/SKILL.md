@@ -94,12 +94,13 @@ repo files that each step names. Read them; do not copy them here.
 
 Known failures on 2026-12-24 (commit `3637aa3`). They are not from your change. Do not chase them.
 
-- Four shellcheck warnings: SC2336 at `scripts/dotfiles/check-shell.sh:63`, SC2337 at
-  `scripts/install/fingerprint.sh:75`, `scripts/install/fingerprint.sh:189` and
-  `scripts/snapper/check.sh:122`. Count: `just check 2>&1 | grep -c '(warning)'` → 4.
-- `system.sh check`: `DIFF` and `MISSING` lines of `root-config.sh check`, `not-found` snapper
-  and grub-btrfs units, and `disabled docker.socket`. They wait for the runbooks
-  `scripts/snapper/RUNBOOK.md` and `scripts/boot/RUNBOOK.md`.
+- Five shellcheck warnings: SC2336 at `scripts/dotfiles/check-shell.sh:63`,
+  `scripts/grub/install-theme.sh:70` and `:85`, SC2337 at `scripts/install/fingerprint.sh:75`
+  and `:189`. Count: `just check 2>&1 | grep -c '(warning)'` → 5.
+- `system.sh check`: `DIFF` for `/etc/NetworkManager/conf.d/wifi_backend.conf` and `MISSING` for
+  `/etc/iwd/main.conf` and `/etc/sddm.conf.d/hdpi.conf` (the root packages `networkmanager` and
+  `sddm` are not installed yet), and `disabled docker.socket` (it waits for
+  `scripts/boot/RUNBOOK.md`). The snapper section is all `PASS`.
 
 Compare the output before and after your change. A new line is yours.
 

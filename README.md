@@ -92,10 +92,11 @@ Do these steps in order:
 
 1. Do `scripts/install/BASE-INSTALL.md` for a new machine.
 2. Run `scripts/install/system.sh check`. It needs no root. It runs `scripts/install/check-base.sh`, the checks of the base install.
-3. Run `scripts/install/system.sh apply`. Use `--dry-run` first.
-4. Do `scripts/snapper/RUNBOOK.md`, then `scripts/boot/RUNBOOK.md`.
+3. Run `just system-apply`. Use `just system-apply-dry` first.
+4. Run `just snapper-setup` (`just snapper-setup-dry` first), then do the boot test of `scripts/snapper/RUNBOOK.md`.
+5. Do `scripts/boot/RUNBOOK.md`.
 
-`apply` does these steps in order: the base install checks, the package check, the root files, `network.sh` and the units in `services.txt` and `user-services.txt`. The `snapper` root package installs only after `scripts/snapper/RUNBOOK.md` stages 2 and 3. Before `apply`, copy `campaign-dashboard.service` to `~/.config/systemd/user/`.
+`apply` does these steps in order: the base install checks, the package check, the root files, `network.sh` and the units in `services.txt` and `user-services.txt`. `apply` skips the `snapper` root package while there is no snapper config. `just snapper-setup` installs it. Before `apply`, copy `campaign-dashboard.service` to `~/.config/systemd/user/`.
 
 The `networkmanager`, `pacman`, `sddm`, `systemd` and `snapper` packages hold files for `/etc`. Do not stow them. Root reads these files, and a link into the home folder lets a user process change what root runs. Install them as root-owned copies:
 
@@ -162,7 +163,7 @@ The tag comes from `stow-packages.txt`.
 | `rofi/` | desktop | [rofi](https://github.com/davatorium/rofi) launcher |
 | `scripts/` | none | Install, check and runbook scripts. Not a stow package |
 | `sddm/` | system | `/etc` drop-in for the SDDM login screen: scales only the laptop panel (`eDP`) to 1.5x. |
-| `snapper/` | system | `/etc` files for snapper (root config). Install them only after `scripts/snapper/RUNBOOK.md` stages 2 and 3 |
+| `snapper/` | system | `/etc` files for snapper (root config). `scripts/snapper/setup.sh` installs them after `snapper create-config` |
 | `sshs/` | cli | [sshs](https://github.com/quantumsheep/sshs) SSH host manager |
 | `starship/` | cli | [Starship](https://starship.rs/) shell prompt |
 | `swaync/` | desktop | [SwayNC](https://github.com/ErikReider/SwayNotificationCenter) notifications |
