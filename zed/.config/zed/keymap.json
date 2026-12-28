@@ -58,7 +58,7 @@
 
       // Agent
       "space a a": "agent::ToggleFocus",
-      "space a i": "assistant::InlineAssist",
+      "space a i": "agent::AddSelectionToThread",
 
       // Terminal
       "space t t": "terminal_panel::Toggle",
